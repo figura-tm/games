@@ -1,0 +1,63 @@
+{
+    "figura": {
+        "name": "Figura Team",
+        "logo": "logo.svg",
+        "banner": "banner.mp4",
+        "description": "Небольшая команда энтузиастов",
+        "contacts": [
+            "https://www.youtube.com/@figura_team",
+            "https://t.me/figura_team",
+            "https://discord.gg/YAQaGCXqeJ"
+        ],
+        "screens": [
+            "1.png",
+            "2.png",
+            "3.png",
+            "4.png"
+        ],
+        "members": [
+            {
+                "name": "Some_Mijaster",
+                "avatar": "mijaster.jpg",
+                "description": "Скриптер",
+                "contacts": [
+                    "https://t.me/mijastervibe",
+                    "https://youtube.com/@some_mijaster"
+                ]
+            },
+            {
+                "name": "Marsss_",
+                "avatar": "mars.jpg",
+                "description": "",
+                "contacts": [
+                    "https://t.me/mars_amTG",
+                    "https://youtube.com/@mars_am"
+                ]
+            },
+            {
+                "name": "Kerony",
+                "avatar": "kerony.jpg",
+                "description": "Скинмейкер",
+                "contacts": [
+                    "https://t.me/kerony"
+                ]
+            }
+        ]
+    },
+    "cube": {
+        "name": "Cube",
+        "banner": "BannerCube2.png",
+        "logo": "icon.svg",
+        "description": " чем дальше в лес, тем скибиди доп доп ес",
+        "contacts": [
+            "https://t.me/mars_amTG",
+            "https://youtube.com/@mars_am"
+        ],
+        "screens":[
+            "1.png",
+            "2.png",
+            "3.png"
+        ],
+        "bg": "linear-gradient(180deg, #0088ff 0%, #ff0000 100%)"
+    }
+}
