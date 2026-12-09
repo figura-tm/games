@@ -1165,9 +1165,11 @@
 
   .game-poster {
     order: 1;
-    width: 90%;
-    height: 500px;
+    width: clamp(250px, 82vw, 360px);
+    height: auto;
+    aspect-ratio: 4 / 5;
     align-self: center;
+    box-shadow: none;
   }
 
   .game-info {
@@ -1332,7 +1334,7 @@
 
 @media (max-width: 480px) {
   .game-poster {
-    height: 280px;
+    height: auto;
   }
 
   .description {

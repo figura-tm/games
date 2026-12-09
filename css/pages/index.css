@@ -306,6 +306,11 @@ main {
     height: 100%;
 }
 
+.games-card .card-link {
+    display: block;
+    height: 100%;
+}
+
 .news-section {
     background: linear-gradient(to top, var(--bg-color) 0%, var(--bg-color) 50%, transparent 50%);
     padding: 0;
@@ -994,6 +999,7 @@ main {
         border-radius: 0;
     }
 
+    .games-card,
     .trailers-card {
         flex: none;
     }
