@@ -15,7 +15,7 @@
       "revealDate": "2026-01-21T20:09:00",
       "description": "Серое",
       "poster": "poster.png",
-      "downloadable": true,
+      "downloadable": false,
       "downloadLinks": {
         "direct": "christmas_helpers.zip",
         "minecraft-inside": "https://minecraft-inside.ru/190317/"
