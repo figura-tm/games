@@ -91,16 +91,6 @@
           ]
         }
       ],
-      "trailers": [
-        {
-          "file": "s.mp4",
-          "preview": "s.jpg",
-          "title": "SHADOWS - Cinematic Game Trailer",
-          "date": "2026-05-31",
-          "addToSinglePage": false,
-          "addToTrailersPage": true
-        }
-      ],
       "indexPage": {
         "backgroundPath": "assets/pages/games/ch/screens/5.png",
         "opacity": 0.5
