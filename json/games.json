@@ -15,7 +15,7 @@
       "revealDate": "2026-01-21T20:09:00",
       "description": "Серое",
       "poster": "poster.png",
-      "downloadable": true,
+      "downloadable": false,
       "downloadLinks": {
         "direct": "christmas_helpers.zip",
         "minecraft-inside": "https://minecraft-inside.ru/190317/"
@@ -91,6 +91,7 @@
           ]
         }
       ],
+<<<<<<< HEAD
       "trailers": [
         {
           "file": "s.mp4",
@@ -101,6 +102,8 @@
           "addToTrailersPage": false
         }
       ],
+=======
+>>>>>>> e22eb0d2b5ab5b39f5c5065b929064d4c02ca3e5
       "indexPage": {
         "backgroundPath": "assets/pages/games/ch/screens/5.png",
         "opacity": 0.5
