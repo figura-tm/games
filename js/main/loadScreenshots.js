@@ -15,38 +15,78 @@ document.addEventListener('DOMContentLoaded', async () => {
   const nextModalBtn = document.getElementById('next-modal');
   const screenshotsSection = document.getElementById('screenshots-section');
   const counter = document.getElementById('modal-counter');
+  const maxRandomGameScreenshots = 10;
 
   if (!slider || !modal || !modalImg || !modalClose || !modalSlider) return;
 
   let currentModalIndex = 0;
   let screenshots = [];
+  let modalTrigger = null;
 
   const isGamePage = window.location.pathname.includes('game-single');
-  const jsonPath = isGamePage ? 'json/games.json' : 'json/devs.json';
-  const basePath = isGamePage 
-    ? `assets/pages/games/${id}/screens/` 
-    : `assets/pages/devs/${id}/screens/`;
 
   try {
-    const response = await fetch(jsonPath);
+    const response = await fetch('json/games.json');
     if (!response.ok) throw new Error(`Failed: ${response.status}`);
 
     const data = await response.json();
-    const item = isGamePage ? data.projects?.[id] : data[id];
+    const projects = data.projects || {};
 
-    if (!item || !Array.isArray(item.screens) || item.screens.length === 0) {
+    if (isGamePage) {
+      const game = projects[id];
+      if (!game || !Array.isArray(game.screens)) {
+        screenshotsSection.style.display = 'none';
+        return;
+      }
+
+      screenshots = game.screens
+        .filter(screen => typeof screen === 'string' && screen.trim())
+        .map(screen => `assets/pages/games/${id}/screens/${screen}`);
+    } else {
+      const devsResponse = await fetch('json/devs.json');
+      if (!devsResponse.ok) throw new Error(`Failed to load developers: ${devsResponse.status}`);
+      const devs = await devsResponse.json();
+      const configuredScreens = Array.isArray(devs[id]?.screens)
+        ? devs[id].screens
+          .filter(screen => typeof screen === 'string' && screen.trim())
+          .map(screen => `assets/pages/devs/${id}/screens/${screen}`)
+        : [];
+      const configuredScreenSet = new Set(configuredScreens);
+      const gameScreens = Object.entries(projects)
+        .filter(([, game]) => Array.isArray(game.dev) && game.dev.includes(id))
+        .flatMap(([gameId, game]) => (Array.isArray(game.screens) ? game.screens : [])
+          .filter(screen => typeof screen === 'string' && screen.trim())
+          .map(screen => `assets/pages/games/${gameId}/screens/${screen}`))
+        .filter(screen => !configuredScreenSet.has(screen));
+
+      const randomGameScreens = [...new Set(gameScreens)];
+      for (let i = randomGameScreens.length - 1; i > 0; i--) {
+        const randomIndex = Math.floor(Math.random() * (i + 1));
+        [randomGameScreens[i], randomGameScreens[randomIndex]] = [randomGameScreens[randomIndex], randomGameScreens[i]];
+      }
+      screenshots = [...new Set(configuredScreens), ...randomGameScreens.slice(0, maxRandomGameScreenshots)];
+    }
+
+    if (screenshots.length === 0) {
       screenshotsSection.style.display = 'none';
       return;
     }
 
-    screenshots = item.screens.map(img => basePath + img);
-
     slider.innerHTML = '';
-    screenshots.forEach(src => {
+    screenshots.forEach((src, index) => {
       const item = document.createElement('div');
       item.className = 'screenshot-item';
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('aria-label', `Открыть скриншот ${index + 1} из ${screenshots.length}`);
       item.innerHTML = `<img src="${src}" alt="Скриншот игры" loading="lazy">`;
-      item.addEventListener('click', () => openModal(src));
+      item.addEventListener('click', () => openModal(src, item));
+      item.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openModal(src, item);
+        }
+      });
       slider.appendChild(item);
     });
 
@@ -60,6 +100,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const scrollAmount = 380;
 
     const updateButtons = () => {
+      const fits = slider.scrollWidth <= slider.clientWidth + 1;
+      slider.classList.toggle('is-centered', fits);
       if (prevBtn) prevBtn.disabled = slider.scrollLeft === 0;
       if (nextBtn) nextBtn.disabled = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10;
     };
@@ -76,9 +118,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateButtons();
     window.addEventListener('resize', updateButtons);
 
-    const openModal = (src) => {
+    const openModal = (src, trigger) => {
       currentModalIndex = screenshots.indexOf(src);
       if (currentModalIndex === -1) currentModalIndex = 0;
+      modalTrigger = trigger || null;
 
       modalImg.src = screenshots[currentModalIndex];
       modalImg.alt = `Скриншот ${currentModalIndex + 1} из ${screenshots.length}`;
@@ -86,6 +129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       modal.classList.remove('closing');
       modal.classList.add('opening');
       modal.style.display = 'flex';
+      modalClose.focus({ preventScroll: true });
 
       if (counter) counter.textContent = `${currentModalIndex + 1} / ${screenshots.length}`;
 
@@ -166,6 +210,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           modal.style.display = 'none';
           modal.classList.remove('closing');
           unlockBodyScroll();
+          if (modalTrigger?.isConnected) modalTrigger.focus();
+          modalTrigger = null;
         }
       }, 300);
     };
@@ -202,9 +248,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (e.key === 'Escape') {
         closeModal();
       } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
         currentModalIndex = (currentModalIndex - 1 + screenshots.length) % screenshots.length;
         updateModalImage();
       } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
         currentModalIndex = (currentModalIndex + 1) % screenshots.length;
         updateModalImage();
       }

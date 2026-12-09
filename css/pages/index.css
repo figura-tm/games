@@ -142,11 +142,13 @@ main {
     transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
     background: var(--card-bg);
+    filter: grayscale(0.5);
 }
 
 .content-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    filter: grayscale(0);
 }
 
 .card-image-wrapper {
@@ -154,6 +156,34 @@ main {
     height: 100%;
     position: relative;
     overflow: hidden;
+}
+
+.card-slideshow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.card-slideshow-image {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 0.7s ease, transform 1s ease;
+}
+
+.card-slideshow-image.is-active {
+    opacity: 1;
+}
+
+.content-card:hover .card-slideshow-image {
+    transform: scale(1.05);
+}
+
+.games-card.has-slideshow .card-image-wrapper > img {
+    opacity: 0;
 }
 
 .card-image-wrapper img {
@@ -167,11 +197,61 @@ main {
     transform: scale(1.05);
 }
 
+.trailers-card-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 1s ease;
+}
+
+.trailers-card-video:not(.is-active) {
+    display: none;
+}
+
+.trailers-card.trailers-card-error .card-image-wrapper {
+    background-color: var(--bg-color);
+}
+
+.trailers-card.trailers-card-error .card-image-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -150px;
+    left: 50%;
+    z-index: 0;
+    width: 320px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(35, 115, 255, 0.5), rgba(35, 115, 255, 0));
+    filter: blur(180px);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.trailers-card .card-image-wrapper > .trailers-card-error-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 72px;
+    pointer-events: none;
+}
+
+.trailers-card:hover .card-image-wrapper .trailers-card-video.is-active {
+    transform: scale(1.05);
+}
+
 .text-overlay {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
+    z-index: 1;
     padding: 25px;
     background: linear-gradient(to top, var(--overlay-bg) 0%, transparent 100%);
     color: var(--text-color);
@@ -219,6 +299,11 @@ main {
 
 .content-card:hover .card-action i {
     transform: translateX(4px);
+}
+
+.trailers-card .card-link {
+    display: block;
+    height: 100%;
 }
 
 .news-section {
@@ -396,13 +481,13 @@ main {
     background: rgba(255, 255, 255, 0.2);
 }
 
-.last-update-section {
+.last-action-section {
     position: relative;
     margin-top: -20px;
     background: linear-gradient(to bottom, var(--light-bg-color) 0%, var(--light-bg-color) 50%, #04040a 50%, #04040a 100%);
 }
 
-.last-update-wrapper {
+.last-action-wrapper {
     width: 1160px;
     max-width: calc(100% - 60px);
     margin: 0 auto;
@@ -420,7 +505,7 @@ main {
     transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.update-badge {
+.action-badge {
     position: absolute;
     top: 30px;
     left: 30px;
@@ -438,37 +523,37 @@ main {
     align-items: center;
 }
 
-.last-update-link {
+.last-action-link {
     display: block;
     text-decoration: none;
     color: inherit;
 }
 
-.last-update-link:hover {
+.last-action-link:hover {
     text-decoration: none;
 }
 
-.last-update-card {
+.last-action-card {
     height: 100%;
 }
 
-.last-update-link .last-update-card {
+.last-action-link .last-action-card {
     transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.last-update-link:hover .last-update-card {
+.last-action-link:hover .last-action-card {
     transform: translateY(-10px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
-.last-update-wrapper:hover {
+.last-action-wrapper:hover {
     transform: translateY(-10px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     cursor: pointer;
 }
 
 /* Container for the cover image */
-.last-update-wrapper .update-cover {
+.last-action-wrapper .action-cover {
     margin-left: -24%;
     width: 80%;
     height: 100%;
@@ -482,7 +567,7 @@ main {
     filter: saturate(10%);
 }
 
-.last-update-wrapper .update-cover img {
+.last-action-wrapper .action-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -490,12 +575,12 @@ main {
     transition: filter 0.5s ease;
 }
 
-.last-update-wrapper:hover .update-cover {
+.last-action-wrapper:hover .action-cover {
     filter: saturate(100%);
 }
 
 /* Mask for the cover image transition */
-.last-update-wrapper .update-cover::after {
+.last-action-wrapper .action-cover::after {
     content: '';
     position: absolute;
     top: 0;
@@ -507,7 +592,7 @@ main {
 }
 
 /* Info section that works as an overlay */
-.last-update-wrapper .update-info {
+.last-action-wrapper .action-info {
     position: absolute;
     top: 0;
     left: 25%;
@@ -521,14 +606,14 @@ main {
     z-index: 2;
 }
 
-.last-update-wrapper .update-meta {
+.last-action-wrapper .action-meta {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
 }
 
-.last-update-wrapper .update-game-name {
+.last-action-wrapper .action-game-name {
     margin-top: 20px;
     font-size: 18px;
     color: var(--text-color);
@@ -537,13 +622,13 @@ main {
     text-overflow: ellipsis;
 }
 
-.last-update-wrapper .update-date {
+.last-action-wrapper .action-date {
     color: var(--text-secondary);
     font-size: 16px;
     white-space: nowrap;
 }
 
-.last-update-wrapper .update-title {
+.last-action-wrapper .action-title {
     font-size: 26px;
     margin: 15px 0 15px;
     color: var(--text-color);
@@ -553,16 +638,16 @@ main {
     font-family: 'DrukWide', sans-serif;
 }
 
-.last-update-wrapper .update-text {
+.last-action-wrapper .action-text {
     display: none; /* Hide the text under the title as requested */
 }
 
-.last-update-wrapper .update-actions {
+.last-action-wrapper .action-actions {
     align-self: flex-end; /* Align button to the right */
     margin-top: auto; /* Push actions to the bottom */
 }
 
-.last-update-wrapper .update-button {
+.last-action-wrapper .action-button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -572,80 +657,90 @@ main {
     white-space: nowrap;
 }
 
-.last-update-wrapper .update-button:hover {
+.last-action-wrapper .action-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
 
 @media (max-width: 768px) {
-    .last-update-section {
+    .last-action-section {
         padding: 30px 0 20px;
     }
 
-    .last-update-wrapper {
-        flex-direction: column;
+    .last-action-wrapper {
+        display: block;
+        position: relative;
         width: 100%;
         max-width: 100%;
-        min-height: auto;
+        min-height: 0;
         height: auto;
         border-radius: var(--border-radius-md);
     }
 
-    .last-update-wrapper .update-cover {
-        position: relative;
+    .last-action-wrapper .action-cover {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
         margin-left: 0;
         width: 100%;
-        height: 220px;
-        mask-image: none;
+        height: 280px;
+        mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0, 0, 0, 0.8) 58%, rgba(0, 0, 0, 0.4) 76%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0, 0, 0, 0.8) 58%, rgba(0, 0, 0, 0.4) 76%, transparent 100%);
     }
 
-    .last-update-wrapper .update-cover img {
+    .last-action-wrapper .action-cover img {
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
 
-    .last-update-wrapper .update-info {
+    .last-action-wrapper .action-info {
         position: relative;
         top: auto;
         left: auto;
         width: 100%;
-        padding: 24px 22px;
+        height: auto;
+        min-height: 0;
+        box-sizing: border-box;
+        padding: 170px 22px 24px;
+        z-index: 2;
+        justify-content: flex-start;
     }
 
-    .last-update-wrapper .update-meta {
+    .last-action-wrapper .action-meta {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
     }
 
-    .last-update-wrapper .update-game-name {
+    .last-action-wrapper .action-game-name {
         margin-top: 0;
         font-size: 16px;
     }
 
-    .last-update-wrapper .update-date {
+    .last-action-wrapper .action-date {
         margin-top: 10px;
         font-size: 14px;
         white-space: normal;
     }
 
-    .last-update-wrapper .update-title {
+    .last-action-wrapper .action-title {
         font-size: 24px;
         margin: 16px 0 12px;
     }
 
-    .last-update-wrapper .update-actions {
+    .last-action-wrapper .action-actions {
         align-self: flex-start;
         margin-top: 18px;
     }
 
-    .last-update-wrapper .update-button {
+    .last-action-wrapper .action-button {
         width: 100%;
         justify-content: center;
     }
 
-    .update-badge {
+    .action-badge {
         top: 18px;
         left: 18px;
         padding: 6px 12px;
@@ -654,15 +749,19 @@ main {
 }
 
 @media (max-width: 480px) {
-    .last-update-wrapper .update-cover {
-        height: 180px;
+    .last-action-wrapper .action-cover {
+        height: 250px;
     }
 
-    .last-update-wrapper .update-title {
+    .last-action-wrapper .action-info {
+        padding-top: 155px;
+    }
+
+    .last-action-wrapper .action-title {
         font-size: 20px;
     }
 
-    .last-update-wrapper .update-date {
+    .last-action-wrapper .action-date {
         font-size: 13px;
     }
 }
@@ -895,6 +994,10 @@ main {
         border-radius: 0;
     }
 
+    .trailers-card {
+        flex: none;
+    }
+
     .card-image-wrapper img {
         object-fit: cover;
     }
@@ -1054,13 +1157,9 @@ main {
         font-size: 24px;
     }
 
-    .ms-content {
-        width: 300px;
-    }
-
     .many-btns {
         width: 100%;
-        max-width: 300px;
+        max-width: 80%;
     }
 
     .banner-container {
@@ -1082,6 +1181,13 @@ main {
 
     .scroll-hint {
         bottom: 25px;
+    }
+
+    .content-card {
+        filter: grayscale(0);
+    }
+    .content-card:hover {
+        transform: translateY(0);
     }
 }
 
@@ -1106,10 +1212,6 @@ main {
     .modal-title,
     .last-new h3 {
         font-size: 20px;
-    }
-
-    .ms-content {
-        width: 240px;
     }
 
     .content-card {
@@ -1165,12 +1267,10 @@ main {
     }
 
     .ms-content {
-        width: 280px;
+        width: 100%;
         max-width: 100%;
         height: auto;
         margin: 0 auto;
-        /* filter: drop-shadow(0 4px 20px rgba(0, 136, 255, 0.3));
-        animation: float 5s infinite; */
     }
 
     .many-btns {
@@ -1179,7 +1279,6 @@ main {
         align-items: center;
         justify-content: center;
         width: 100%;
-        max-width: 300px;
         gap: 16px;
     }
 
@@ -1255,7 +1354,7 @@ main {
         object-fit: cover;
         min-width: 100%;
     }
-    .last-update-wrapper {
+    .last-action-wrapper {
         border-radius: 0;
     }
 }

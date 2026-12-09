@@ -37,7 +37,7 @@
 
         <section class="content-section no-select">
             <div class="content-row">
-                <article class="content-card">
+                <article class="content-card games-card">
                     <a href="#our-games" class="card-link">
                         <div class="card-image-wrapper">
                             <img src="assets/pages/index/cards/games.png" alt="our Games">
@@ -53,10 +53,9 @@
                     </a>
                 </article>
                 
-                <article class="content-card">
+                <article class="content-card trailers-card">
                     <a href="trailers.html" class="card-link">
                         <div class="card-image-wrapper">
-                            <img src="assets/pages/index/cards/trailers.png" alt="trailers">
                             <div class="text-overlay">
                                 <h3>Трейлеры</h3>
                                 <p>Погрузитесь в мир наших игр</p>
@@ -71,8 +70,8 @@
             </div>
         </section>
 
-        <section class="last-update-section no-select">
-            <div id="last-update-container"></div>
+        <section class="last-action-section no-select">
+            <div id="last-action-container"></div>
         </section>
 
         <section class="games-section" id="our-games">
@@ -108,10 +107,11 @@
 
 
     <script src="js/main/loadGames.js" defer></script>
+    <script src="js/main/CardBackground.js" defer></script>
     <script src="js/pages/index/setBanner.js" defer></script>
     <script type="module">
-        import { loadLastUpdate } from './js/pages/index/lastUpdate.js';
-        document.addEventListener('DOMContentLoaded', loadLastUpdate);
+        import { loadLastAction } from './js/pages/index/lastAction.js';
+        document.addEventListener('DOMContentLoaded', loadLastAction);
     </script>
 
 

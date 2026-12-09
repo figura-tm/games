@@ -10,18 +10,15 @@
             "https://discord.gg/YAQaGCXqeJ"
         ],
         "screens": [
-            "1.png",
-            "2.png",
-            "3.png",
-            "4.png"
+            
         ],
         "members": [
             {
                 "name": "Some_Mijaster",
                 "avatar": "mijaster.jpg",
-                "description": "Скриптер",
+                "description": "",
                 "contacts": [
-                    "https://t.me/mijastervibe",
+                    "https://t.me/mijaster_vibe",
                     "https://youtube.com/@some_mijaster"
                 ]
             },
@@ -39,7 +36,7 @@
                 "avatar": "kerony.jpg",
                 "description": "Скинмейкер",
                 "contacts": [
-                    "https://t.me/kerony"
+                    "https://t.me/krnskins"
                 ]
             }
         ]

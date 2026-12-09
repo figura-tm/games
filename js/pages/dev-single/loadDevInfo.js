@@ -56,6 +56,119 @@ document.addEventListener('DOMContentLoaded', () => {
         descriptionSection.style.display = 'none';
         }
 
+        const teamToggle = document.getElementById('dev-header-content');
+        const teamMembers = document.getElementById('team-members');
+        const members = Array.isArray(dev.members)
+          ? dev.members.filter(member => member && typeof member.name === 'string' && member.name.trim())
+          : [];
+
+        if (members.length > 0) {
+          teamMembers.replaceChildren();
+          teamToggle.classList.add('has-team');
+          teamToggle.setAttribute('role', 'button');
+          teamToggle.setAttribute('tabindex', '0');
+          teamToggle.setAttribute('aria-expanded', 'false');
+          teamToggle.setAttribute('aria-controls', 'team-members');
+
+          const setTeamMembersOpen = isOpen => {
+            teamMembers.classList.toggle('is-open', isOpen);
+            teamToggle.classList.toggle('is-expanded', isOpen);
+            teamToggle.parentElement.classList.toggle('is-expanded', isOpen);
+            teamToggle.setAttribute('aria-expanded', String(isOpen));
+            teamMembers.setAttribute('aria-hidden', String(!isOpen));
+          };
+
+          const toggleTeamMembers = () => {
+            setTeamMembersOpen(!teamMembers.classList.contains('is-open'));
+          };
+
+          teamToggle.addEventListener('click', toggleTeamMembers);
+          document.addEventListener('click', event => {
+            if (teamMembers.classList.contains('is-open') && !teamToggle.parentElement.contains(event.target)) {
+              setTeamMembersOpen(false);
+            }
+          });
+          teamToggle.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              toggleTeamMembers();
+            }
+          });
+
+          members.forEach(member => {
+            const card = document.createElement('article');
+            card.className = 'team-member-card';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'team-member-avatar';
+            const initials = member.name.trim().charAt(0).toUpperCase();
+
+            if (typeof member.avatar === 'string' && member.avatar.trim()) {
+              const image = document.createElement('img');
+              image.src = `assets/pages/devs/${devId}/screens/members/${member.avatar}`;
+              image.alt = '';
+              image.onerror = () => {
+                image.remove();
+                avatar.textContent = initials;
+                avatar.classList.add('is-placeholder');
+              };
+              avatar.appendChild(image);
+            } else {
+              avatar.textContent = initials;
+              avatar.classList.add('is-placeholder');
+            }
+
+            const identity = document.createElement('div');
+            identity.className = 'team-member-identity';
+            identity.appendChild(avatar);
+
+            const details = document.createElement('div');
+            details.className = 'team-member-details';
+
+            const name = document.createElement('h3');
+            name.className = 'team-member-name';
+            name.textContent = member.name.trim();
+            details.appendChild(name);
+
+            if (typeof member.description === 'string' && member.description.trim()) {
+              const description = document.createElement('p');
+              description.className = 'team-member-description';
+              description.textContent = member.description.trim();
+              details.appendChild(description);
+            }
+
+            identity.appendChild(details);
+
+            const contacts = Array.isArray(member.contacts)
+              ? member.contacts.filter(contact => typeof contact === 'string' && contact.trim())
+              : [];
+            if (contacts.length > 0) {
+              const contactList = document.createElement('div');
+              contactList.className = 'team-member-contacts';
+
+              contacts.forEach(link => {
+                const contact = document.createElement('a');
+                contact.className = 'team-member-contact';
+                contact.href = link;
+                contact.target = '_blank';
+                contact.rel = 'noopener noreferrer';
+                const platform = getPlatformInfo(link);
+                contact.setAttribute('aria-label', `${member.name}: ${platform.label}`);
+
+                const icon = document.createElement('i');
+                icon.className = platform.iconClass;
+                contact.appendChild(icon);
+                contactList.appendChild(contact);
+              });
+
+              card.appendChild(contactList);
+            }
+
+            card.prepend(identity);
+            teamMembers.appendChild(card);
+          });
+
+        }
 
       const contactsEl = document.getElementById('dev-contacts');
       if (dev.contacts && dev.contacts.length > 0) {
@@ -79,10 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
         contactsEl.style.display = 'none';
       }
 
-      if (dev.screens && dev.screens.length > 0) {
-        document.getElementById('screenshots-section').classList.remove('empty');
-        document.getElementById('screenshots-section').style.display = 'block';
-      }
     })
     .catch(err => {
       console.error('Ошибка:', err);
@@ -94,20 +203,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const hostname = new URL(url).hostname.replace('www.', '');
 
       switch (hostname) {
-        case 't.me':           return { iconClass: 'fab fa-telegram-plane' };
+        case 't.me':           return { iconClass: 'fab fa-telegram-plane', label: 'Telegram' };
         case 'discord.gg':
-        case 'discord.com':    return { iconClass: 'fab fa-discord' };
-        case 'vk.com':         return { iconClass: 'fab fa-vk' };
+        case 'discord.com':    return { iconClass: 'fab fa-discord', label: 'Discord' };
+        case 'vk.com':         return { iconClass: 'fab fa-vk', label: 'VK' };
         case 'youtube.com':
-        case 'youtu.be':       return { iconClass: 'fab fa-youtube' };
+        case 'youtu.be':       return { iconClass: 'fab fa-youtube', label: 'YouTube' };
         case 'twitter.com':
-        case 'x.com':          return { iconClass: 'fab fa-x-twitter' };
-        case 'instagram.com':  return { iconClass: 'fab fa-instagram' };
-        case 'github.com':     return { iconClass: 'fab fa-github' };
-        default:               return { iconClass: 'fas fa-link' };
+        case 'x.com':          return { iconClass: 'fab fa-x-twitter', label: 'X' };
+        case 'instagram.com':  return { iconClass: 'fab fa-instagram', label: 'Instagram' };
+        case 'github.com':     return { iconClass: 'fab fa-github', label: 'GitHub' };
+        default:               return { iconClass: 'fas fa-link', label: 'Сайт' };
       }
     } catch {
-      return { iconClass: 'fas fa-link' };
+      return { iconClass: 'fas fa-link', label: 'Сайт' };
     }
   }
 });

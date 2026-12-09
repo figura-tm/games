@@ -1,4 +1,4 @@
-export function loadLastUpdate() {
+export function loadLastAction() {
   fetch('json/games.json')
     .then(response => response.json())
     .then(data => {
@@ -8,13 +8,13 @@ export function loadLastUpdate() {
         return;
       }
 
-      const container = document.getElementById('last-update-container');
+      const container = document.getElementById('last-action-container');
       if (!container) return;
-      container.innerHTML = createLastUpdateHTML(latest);
+      container.innerHTML = createLastActionHTML(latest);
       
       // Apply average color to the card
-      const coverPath = getUpdateCoverPath(latest.gameId, latest.update);
-      applyAverageColorToCard(latest.gameId, coverPath);
+      const coverPath = getActionCoverPath(latest.gameId, latest.update);
+      applyAverageColorToAction(latest.gameId, coverPath);
     })
     .catch(error => console.error('Ошибка загрузки последнего обновления:', error));
 }
@@ -61,7 +61,7 @@ function parseUpdateDate(dateValue) {
   return NaN;
 }
 
-function getUpdateCoverPath(gameId, update) {
+function getActionCoverPath(gameId, update) {
   if (update.cover) {
     return `assets/pages/games/${gameId}/screens/${update.cover}`;
   }
@@ -77,7 +77,7 @@ function getUpdateCoverPath(gameId, update) {
   return 'assets/images/default_cover.png';
 }
 
-function getUpdatePreview(update) {
+function getActionPreview(update) {
   if (!Array.isArray(update.blocks)) return '';
 
   const textBlock = update.blocks.find(block => block.type === 'text' && block.content);
@@ -104,29 +104,29 @@ function truncateText(text, maxLength) {
   return `${trimmed.slice(0, maxLength).replace(/\s+$/, '')}...`;
 }
 
-function createLastUpdateHTML(latest) {
-  const coverPath = getUpdateCoverPath(latest.gameId, latest.update);
-  const preview = getUpdatePreview(latest.update) || 'Описание обновления пока недоступно.';
+function createLastActionHTML(latest) {
+  const coverPath = getActionCoverPath(latest.gameId, latest.update);
+  const preview = getActionPreview(latest.update) || 'Описание обновления пока недоступно.';
 
   return `
-    <a href="game-single.html?id=${latest.gameId}" class="last-update-link">
-      <div class="last-update-wrapper" id="update-card-${latest.gameId}">
-        <div class="update-badge">последнее</div>
-        <div class="update-cover">
-          <img src="${coverPath}" alt="${latest.update.title}" id="update-cover-${latest.gameId}">
+    <a href="game-single.html?id=${latest.gameId}" class="last-action-link">
+      <div class="last-action-wrapper" id="action-card-${latest.gameId}">
+        <div class="action-badge">последнее</div>
+        <div class="action-cover">
+          <img src="${coverPath}" alt="${latest.update.title}" id="action-cover-${latest.gameId}">
         </div>
-        <div class="update-info">
-          <div class="update-meta">
-            <span class="update-game-name">${latest.gameName}</span>
+        <div class="action-info">
+          <div class="action-meta">
+            <span class="action-game-name">${latest.gameName}</span>
           </div>
-          <h3 class="update-title">${latest.update.title}</h3>
-          <div class="update-date">${latest.update.date}</div>
-          <p class="update-text">${preview}</p>
-          <div class="update-actions">
-            <a class="btn" href="game-single.html?id=${latest.gameId}">
+          <h3 class="action-title">${latest.update.title}</h3>
+          <div class="action-date">${latest.update.date}</div>
+          <p class="action-text">${preview}</p>
+          <div class="action-actions">
+            <span class="btn action-button">
               <span>К игре</span>
               <i class="fas fa-arrow-right"></i>
-            </a>
+            </span>
           </div>
         </div>
       </div>
@@ -134,8 +134,7 @@ function createLastUpdateHTML(latest) {
   `;
 }
 
-// After the lastUpdate.js file, add the function to apply average color
-function applyAverageColorToCard(gameId, coverPath) {
+function applyAverageColorToAction(gameId, coverPath) {
   // Create an offscreen image to calculate average color
   const img = new Image();
   img.crossOrigin = 'Anonymous'; // Handle CORS if image is from external domain
@@ -192,27 +191,27 @@ function applyAverageColorToCard(gameId, coverPath) {
     // --- MIXING LOGIC END ---
     
     // Apply the calculated mixed color to the card
-    const card = document.getElementById(`update-card-${gameId}`);
+    const card = document.getElementById(`action-card-${gameId}`);
     if (card) {
       // Use the mixed color
       card.style.backgroundColor = `rgb(${finalR}, ${finalG}, ${finalB})`;
       
       // Adjust for contrast by setting text colors appropriately
-      const updateInfo = card.querySelector('.update-info');
-      if (updateInfo) {
+      const actionInfo = card.querySelector('.action-info');
+      if (actionInfo) {
         // Determine if the background is light or dark to adjust text color
         // Using standard luminance formula
         const brightness = (finalR * 299 + finalG * 587 + finalB * 114) / 1000;
         
         if (brightness > 128) {
           // Dark text for light backgrounds
-          updateInfo.style.color = '#1a1a1a'; // Slightly softer black
-          updateInfo.style.textShadow = 'none';
+          actionInfo.style.color = '#1a1a1a'; // Slightly softer black
+          actionInfo.style.textShadow = 'none';
         } else {
           // Light text for dark backgrounds
-          updateInfo.style.color = '#ffffff';
+          actionInfo.style.color = '#ffffff';
           // Optional: Add slight shadow for better readability on complex backgrounds
-          updateInfo.style.textShadow = '0 1px 2px rgba(0,0,0,0.5)';
+          actionInfo.style.textShadow = '0 1px 2px rgba(0,0,0,0.5)';
         }
       }
     }
@@ -221,7 +220,7 @@ function applyAverageColorToCard(gameId, coverPath) {
   img.onerror = function() {
     console.warn(`Could not load image: ${coverPath}`);
     // Fallback style if image fails
-    const card = document.getElementById(`update-card-${gameId}`);
+    const card = document.getElementById(`action-card-${gameId}`);
     if (card) {
        // Apply just the overlay color as fallback
        card.style.backgroundColor = 'rgba(15, 15, 15, 0.95)';
