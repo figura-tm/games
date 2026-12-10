@@ -3,7 +3,8 @@
     "gray": {
       "name": "Gray",
       "dev": [
-        "figura"
+        "figura",
+        "cube"
       ],
       "status": null,
       "players": {
@@ -34,8 +35,28 @@
       ],
       "indexPage": {
         "backgroundPath": "assets/pages/games/gray/background.png",
-        "opacity": 0.5
-      }
+        "opacity": 1
+      },
+      "activities": [
+        {
+          "isFeature": false,
+          "date": "10.12.2026",
+          "title": "Ууу сучка бежит за мной 😱",
+          "cover": "anons.png",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Мне нравится что выходит, но пока не доделано ещё :]"
+            },
+            {
+              "type": "text",
+              "content": "Поэтому видео попозже будет с гей плеем"
+            },
+            {
+              "type": "text",
+              "content": "Щас пока тока можно от бабайки побегать и пошугать его"
+            },
+        }
     },
     "ch": {
       "name": "Christmas Helpers",
