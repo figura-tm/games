@@ -3,8 +3,7 @@
     "gray": {
       "name": "Gray",
       "dev": [
-        "figura",
-        "cube"
+        "figura"
       ],
       "status": null,
       "players": {
