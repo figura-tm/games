@@ -24,7 +24,7 @@
 
 @font-face {
     font-family: 'Circle-Bold';
-    src: url('../../assets/fonts/Circe-Bold.ttf') format('truetype');
+    src: url('../../assets/fonts/Circle-Bold.ttf') format('truetype');
     font-weight: bold;
     font-display: swap;
 }

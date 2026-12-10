@@ -11,8 +11,7 @@ export function loadLastAction() {
       const container = document.getElementById('last-action-container');
       if (!container) return;
       container.innerHTML = createLastActionHTML(latest);
-      
-      
+
       const coverPath = getActionCoverPath(latest.gameId, latest.update);
       applyAverageColorToAction(latest.gameId, coverPath);
     })

@@ -88,6 +88,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     const updates = game.activities;
+    activitiesContainer.classList.toggle('single-activity', updates.length === 1);
 
     updates.reverse().forEach((update, index) => {
       

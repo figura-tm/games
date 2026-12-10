@@ -271,72 +271,72 @@ body {
 
 .activities-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 380px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 20px;
   justify-content: center;
+}
+
+@media (min-width: 769px) {
+  .activities-container.single-activity {
+    grid-template-columns: minmax(0, 570px);
+  }
 }
 
 .update-card {
   width: 100%;
-  background: rgba(30, 30, 30, 0.5);
-  backdrop-filter: blur(10px);
-  border-radius: 16px;
+  position: relative;
+  height: 280px;
+  min-height: 280px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius-md);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   text-align: left;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  max-width: 400px;
 }
 
 .update-cover {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 260px;
+  height: 100%;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  margin-top: -25px;
-  filter: saturate(5%);
-  transition: all 0.3s ease;
-  transform: scale(1.1);
+  margin-left: 0;
+  filter: saturate(10%);
+  transition: filter 0.5s ease;
   z-index: 1;
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0) 90%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .update-content {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  padding: 20px;
-  flex: 1;
+  padding: 30px 36px;
   display: flex;
   flex-direction: column;
-  margin-top: 170px;
+  justify-content: center;
 }
 
 .update-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transform: translateY(0) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
 .update-card:hover .update-cover {
-  filter: saturate(80%);
+  filter: saturate(100%);
 }
 
 .update-card.featured {
   z-index: 10;
-  background-origin: border-box;
-  background-clip: content-box, border-box;
-  background-color: rgba(30, 30, 30, 0.8);
-}
-
-.update-card.featured .update-cover {
-  filter: saturate(80%);
 }
 
 .update-card.featured::before {
@@ -356,30 +356,34 @@ body {
 
 .update-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  gap: 10px;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 8px;
   position: relative;
   z-index: 3;
 }
 
 .update-title {
-  font-size: 24px;
+  font-family: 'DrukWide', sans-serif;
+  font-size: 26px;
   font-weight: bold;
   color: var(--text-color);
-  line-height: 1.3;
-  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+  line-height: 1.2;
   position: relative;
   z-index: 3;
+  width: 75%;
+  min-width: 0;
+  white-space: normal;
   word-break: break-word;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .update-date {
-  font-size: 16px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -391,6 +395,55 @@ body {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .activities-container {
+    grid-template-columns: 1fr;
+    padding: 0 15px;
+  }
+
+  .update-card {
+    height: auto;
+    min-height: 0;
+  }
+
+  .update-cover {
+    width: 100%;
+    height: 280px;
+    margin-left: 0;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0, 0, 0, 0.8) 58%, rgba(0, 0, 0, 0.4) 76%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0, 0, 0, 0.8) 58%, rgba(0, 0, 0, 0.4) 76%, transparent 100%);
+  }
+
+  .update-content {
+    position: relative;
+    min-height: 0;
+    padding: 170px 22px 24px;
+    justify-content: flex-start;
+  }
+
+  .update-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .update-cover {
+    height: 250px;
+  }
+
+  .update-content {
+    padding-top: 155px;
+  }
+
+  .update-title {
+    font-size: 20px;
+  }
+
+  .update-date {
+    font-size: 13px;
+  }
 }
 
 #update-modal {
