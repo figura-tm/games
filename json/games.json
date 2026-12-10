@@ -6,15 +6,11 @@
         "figura"
       ],
       "status": null,
-      "players": {
-        "min": 1,
-        "max": 1
-      },
+      "players": "1 игрок",
       "version": "1.12.2 Forge",
       "releaseDate": "27.12.2026",
-      "revealDate": "2026-01-21T20:09:00",
+      "revealDate": "21.01.2026 20:09",
       "description": "",
-      "poster": "poster.png",
       "downloadable": false,
       "downloadLinks": {
         "direct": "christmas_helpers.zip",
@@ -65,15 +61,11 @@
         "figura"
       ],
       "status": null,
-      "players": {
-        "min": 1,
-        "max": 2
-      },
+      "players": "1–2 игрока",
       "version": "1.12.2 Forge",
       "releaseDate": "17.01.2026",
-      "revealDate": "2026-01-21T20:09:00",
+      "revealDate": "21.01.2026 20:09",
       "description": "Помогайте Санте исполнить детские мечты в рождественскую ночь: читайте письма, собирайте игрушки, не дайте духу Рождества уйти!",
-      "poster": "poster.png",
       "downloadable": true,
       "downloadLinks": {
         "direct": "christmas_helpers.zip",
@@ -120,11 +112,11 @@
           "title": "SHADOWS - Cinematic Game Trailer",
           "date": "2026-05-31",
           "addToSinglePage": false,
-          "addToTrailersPage": false
+          "addToTrailersPage": true
         }
       ],
       "indexPage": {
-        "backgroundPath": "assets/pages/games/ch/screens/5.png",
+        "backgroundPath": "assets/pages/games/ch/imgs/screens/5.png",
         "opacity": 0.5
       },
       "activities": [

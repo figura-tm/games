@@ -6,7 +6,7 @@ let newsData = { news: [] };
 let currentEditNewsIndex = null;
 let currentEditDevId = null;
 
-// Функция для получения текущей даты в формате ДД-ММ-ГГГГ
+
 function getCurrentDate() {
     const now = new Date();
     const day = String(now.getDate()).padStart(2, '0');
@@ -15,14 +15,14 @@ function getCurrentDate() {
     return `${day}-${month}-${year}`;
 }
 
-// Общая функция для форматирования текста
+
 function formatText(command, editorId) {
     document.getElementById(editorId).focus();
     document.execCommand(command, false, null);
     updateEditorInput(editorId);
 }
 
-// Общая функция для вставки абзаца
+
 function insertParagraph(editorId) {
     const editor = document.getElementById(editorId);
     const selection = window.getSelection();
@@ -51,13 +51,13 @@ function insertParagraph(editorId) {
     updateEditorInput(editorId);
 }
 
-// Общая функция для обновления скрытого поля редактора
+
 function updateEditorInput(editorId) {
     const editor = document.getElementById(editorId);
     document.getElementById(`${editorId}Raw`).value = editor.innerHTML;
 }
 
-// Функция для переключения между вкладками
+
 function switchTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('active');
@@ -91,7 +91,7 @@ window.onload = async function () {
         updateGamesList();
         showMessage('Конфиг игр успешно загружен!', 'success');
 
-        // Инициализация редакторов
+        
         document.getElementById('gameDescription').addEventListener('input', () => updateEditorInput('gameDescription'));
         document.getElementById('gameDescription').addEventListener('blur', () => updateEditorInput('gameDescription'));
         document.getElementById('newsText').addEventListener('input', () => updateEditorInput('newsText'));
@@ -99,13 +99,13 @@ window.onload = async function () {
         document.getElementById('devDescription').addEventListener('input', () => updateEditorInput('devDescription'));
         document.getElementById('devDescription').addEventListener('blur', () => updateEditorInput('devDescription'));
 
-        // Загружаем новости
+        
         await loadNewsData();
 
-        // Добавляем поле для обложки по умолчанию
+        
         addCover('imgs/default_cover.png');
 
-        // Инициализация редактора разработчиков
+        
         addContact();
         addScreen();
         setBgValue('#000000');
@@ -123,7 +123,7 @@ window.onload = async function () {
         updateDevsList();
     }
     
-    // Закрытие меню при клике вне его области
+    
     document.addEventListener('click', function(e) {
         const tagsMenu = document.getElementById('tagsDropdownMenu');
         const tagsButton = document.getElementById('tagsDropdownButton');
@@ -140,7 +140,7 @@ window.onload = async function () {
     });
 };
 
-/* ================ Функции для работы с играми ================ */
+
 
 function addTrailer(trailerData = {}, isMain = false) {
     const container = document.getElementById('trailersContainer');
@@ -642,7 +642,7 @@ function cancelEdit() {
     document.querySelector('.form-section button[onclick="saveGame()"]').innerHTML = '<i class="fas fa-plus"></i> Добавить';
 }
 
-/* ================ Функции для работы с новостями ================ */
+
 
 async function loadNewsData() {
     try {
@@ -690,7 +690,7 @@ function getCoversData() {
         }
     });
     
-    // Если обложки не указаны, используем обложку по умолчанию
+    
     if (covers.length === 0) {
         covers.push('imgs/default_cover.png');
     }
@@ -701,7 +701,7 @@ function getCoversData() {
 function saveNews() {
     const date = getCurrentDate();
     const title = document.getElementById('newsTitle').value.trim();
-    const text = document.getElementById('newsTextRaw').value.trim() || ""; // Пустой текст, если не указан
+    const text = document.getElementById('newsTextRaw').value.trim() || ""; 
     
     if (!title) {
         showMessage('Заголовок новости обязателен!', 'error');
@@ -714,14 +714,14 @@ function saveNews() {
         date: date,
         title: title,
         covers: covers,
-        text: text // Всегда включаем текст, даже если он пустой
+        text: text 
     };
     
     if (currentEditNewsIndex !== null) {
         newsData.news[currentEditNewsIndex] = newsItem;
         showMessage('Новость обновлена!', 'success');
     } else {
-        // Добавляем новость в начало массива
+        
         newsData.news.unshift(newsItem);
         showMessage('Новость добавлена!', 'success');
     }
@@ -777,7 +777,7 @@ function editNews(index) {
             addCover(cover);
         });
     } else {
-        // Добавляем обложку по умолчанию, если нет других
+        
         addCover('imgs/default_cover.png');
     }
     
@@ -826,11 +826,11 @@ function clearNewsForm() {
     document.getElementById('newsText').innerHTML = '';
     document.getElementById('newsTextRaw').value = '';
     document.getElementById('coversContainer').innerHTML = '';
-    // Добавляем поле для обложки по умолчанию
+    
     addCover('imgs/default_cover.png');
 }
 
-/* ================ Функции для работы с разработчиками ================ */
+
 
 function addContact(contactUrl = '') {
     const container = document.getElementById('contactsContainer');
@@ -940,7 +940,7 @@ function updateBgPreview() {
 
 function updateBgColorFromText() {
     const colorText = document.getElementById('devBgColorText').value;
-    // Проверяем, является ли введенное значение допустимым цветом
+    
     if (/^#[0-9A-F]{6}$/i.test(colorText)) {
         document.getElementById('devBgColor').value = colorText;
         document.getElementById('colorPreview').style.backgroundColor = colorText;
@@ -950,7 +950,7 @@ function updateBgColorFromText() {
     }
 }
 
-// Добавим обработчик клика на превью цвета
+
 document.getElementById('colorPreview').addEventListener('click', function() {
     document.getElementById('devBgColor').click();
 });
@@ -981,7 +981,7 @@ function setBgValue(value) {
         document.getElementById('bgType').value = 'gradient';
         changeBgType();
         
-        // Парсим градиент
+        
         const matches = value.match(/linear-gradient\((\d+)deg, (.*)\)/);
         if (matches) {
             const angle = matches[1];
@@ -1014,7 +1014,7 @@ function saveDev() {
         return;
     }
 
-    // Автоматически добавляем префикс devs/ к путям файлов
+    
     const logoPath = document.getElementById('devLogo').value.trim();
     const bannerPath = document.getElementById('devBanner').value.trim();
     
@@ -1028,7 +1028,7 @@ function saveDev() {
     document.querySelectorAll('.screen-item').forEach(item => {
         const path = item.querySelector('.screen-path').value.trim();
         if (path) {
-            // Автоматически добавляем путь к скриншотам
+            
             const fullPath = path.startsWith('devs/') ? path : `devs/${devId}/screens/${path}`;
             screens.push(fullPath);
         }
@@ -1060,7 +1060,7 @@ function saveDev() {
             showMessage('Разработчик с таким ID уже существует!', 'error');
             return;
         }
-        // Добавляем в конец объекта
+        
         const newDevsConfig = {...devsConfig};
         newDevsConfig[devId] = devData;
         devsConfig = newDevsConfig;
@@ -1115,7 +1115,7 @@ function editDev(devId) {
     document.getElementById('devId').value = devId;
     document.getElementById('devName').value = dev.name;
     
-    // Убираем префикс devs/id/ для отображения в форме
+    
     document.getElementById('devLogo').value = dev.logo.replace(`devs/${devId}/`, '');
     document.getElementById('devBanner').value = dev.banner ? dev.banner.replace(`devs/${devId}/`, '') : '';
     
@@ -1133,7 +1133,7 @@ function editDev(devId) {
     document.getElementById('screensContainer').innerHTML = '';
     if (dev.screens && dev.screens.length > 0) {
         dev.screens.forEach(screen => {
-            // Убираем префикс devs/id/screens/ для отображения в форме
+            
             const screenName = screen.replace(`devs/${devId}/screens/`, '');
             addScreen(screenName);
         });
@@ -1185,19 +1185,19 @@ function cancelDevEdit() {
 function clearDevForm() {
     document.getElementById('devId').value = '';
     document.getElementById('devName').value = '';
-    document.getElementById('devLogo').value = 'icon.svg'; // По умолчанию
-    document.getElementById('devBanner').value = 'banner.mp4'; // По умолчанию
+    document.getElementById('devLogo').value = 'icon.svg'; 
+    document.getElementById('devBanner').value = 'banner.mp4'; 
     document.getElementById('devDescription').innerHTML = '';
     document.getElementById('devDescriptionRaw').value = '';
     document.getElementById('devData').value = '';
     document.getElementById('contactsContainer').innerHTML = '';
     document.getElementById('screensContainer').innerHTML = '';
-    setBgValue('#000000'); // Черный цвет по умолчанию
+    setBgValue('#000000'); 
     addContact();
     addScreen();
 }
 
-// Общая функция для отображения сообщений
+
 function showMessage(text, type) {
     const msg = document.getElementById('statusMessage');
     msg.textContent = text;
@@ -1208,7 +1208,7 @@ function showMessage(text, type) {
     }, 3000);
 }
 
-// Обработчик события dragend для игр
+
 document.getElementById('gamesList').addEventListener('dragend', function(e) {
     const item = e.target.closest('.game-item');
     if (item) {

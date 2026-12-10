@@ -15,7 +15,6 @@
         "members": [
             {
                 "name": "Some_Mijaster",
-                "avatar": "mijaster.jpg",
                 "description": "",
                 "contacts": [
                     "https://t.me/mijaster_vibe",
@@ -24,7 +23,6 @@
             },
             {
                 "name": "Marsss_",
-                "avatar": "mars.jpg",
                 "description": "",
                 "contacts": [
                     "https://t.me/mars_amTG",
@@ -33,7 +31,6 @@
             },
             {
                 "name": "Kerony",
-                "avatar": "kerony.jpg",
                 "description": "Скинмейкер",
                 "contacts": [
                     "https://t.me/krnskins"
@@ -43,8 +40,8 @@
     },
     "cube": {
         "name": "Cube",
-        "banner": "BannerCube2.png",
         "logo": "icon.svg",
+        "banner": "BannerCube2.png",
         "description": " чем дальше в лес, тем скибиди доп доп ес",
         "contacts": [
             "https://t.me/mars_amTG",

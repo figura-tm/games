@@ -20,29 +20,29 @@ document.addEventListener('DOMContentLoaded', async function() {
             return;
         }
 
-        // Функция для затемнения цвета
+        
         function darkenColor(color, percent) {
-            // Если это градиент, возвращаем как есть
+            
             if (typeof color !== 'string' || color.includes('gradient')) return color;
             
             try {
-                // Создаём временный элемент для парсинга цвета
+                
                 const tempEl = document.createElement('div');
                 tempEl.style.color = color;
                 document.body.appendChild(tempEl);
                 
-                // Получаем вычисленный цвет в rgb формате
+                
                 const computed = getComputedStyle(tempEl).color;
                 document.body.removeChild(tempEl);
                 
-                // Парсим rgb/rgba
+                
                 const parts = computed.match(/\d+/g).map(Number);
                 if (!parts || parts.length < 3) return color;
                 
                 const [r, g, b] = parts;
                 const a = parts.length > 3 ? parts[3] : 1;
                 
-                // Затемняем
+                
                 const amt = Math.round(2.55);
                 const newR = Math.max(0, r - amt);
                 const newG = Math.max(0, g - amt);
@@ -57,41 +57,41 @@ document.addEventListener('DOMContentLoaded', async function() {
             }
         }
 
-        // Установка фона
-        const bgColor = devData.bg || '#000000';
-        const darkerBgColor = darkenColor(bgColor, 30); // Затемняем на 30%
         
-        // Применяем фон к body и .dev-container
+        const bgColor = devData.bg || '#000000';
+        const darkerBgColor = darkenColor(bgColor, 30); 
+        
+        
         document.body.style.backgroundColor = darkerBgColor;
         document.querySelector('.dev-container').style.backgroundColor = darkerBgColor;
         
-        // Если это градиент, применяем как есть (без затемнения)
+        
         if (bgColor.includes('gradient')) {
             document.body.style.background = bgColor;
             document.querySelector('.dev-container').style.background = bgColor;
         }
 
-        // Остальной код остается без изменений
-        // 1. Логотип и название (ОТОБРАЖАЮТСЯ ВСЕГДА)
+        
+        
         const logoImg = document.querySelector('.logo-dev');
         const devNameEl = document.querySelector('.dev-name');
         document.title = `Разработчик ${devData.name.toUpperCase()}`;
-        logoImg.src = devData.logo || ''; // Заглушка, если лого нет
+        logoImg.src = `assets/pages/devs/${devId}/${devData.logo || ''}`;
         logoImg.alt = ``;
         devNameEl.textContent = devData.name;
 
-        // 2. Баннер (поддержка видео и изображений)
+        
         const bannerContainer = document.querySelector('.banner-container');
         const bannerMediaContainer = document.createElement('div');
         bannerMediaContainer.className = 'banner-media';
 
-        // В dev-single.js изменяем только обработку баннера
+        
         if (devData.banner) {
             const isVideoBanner = devData.banner.endsWith('.mp4');
             const bannerContainer = document.querySelector('.banner-container');
             
             if (isVideoBanner) {
-                // Видео-баннер
+                
                 const videoBanner = document.createElement('video');
                 videoBanner.className = 'banner-video';
                 videoBanner.autoplay = true;
@@ -101,12 +101,12 @@ document.addEventListener('DOMContentLoaded', async function() {
                 videoBanner.innerHTML = `<source src="${devData.banner}" type="video/mp4">`;
                 bannerContainer.appendChild(videoBanner);
                 
-                // Стили для видео
+                
                 videoBanner.style.width = '100%';
                 videoBanner.style.height = '100%';
                 videoBanner.style.objectFit = 'cover';
             } else {
-                // Обычный изображение-баннер
+                
                 const imgBanner = document.createElement('img');
                 imgBanner.src = devData.banner;
                 imgBanner.className = 'banner-img';
@@ -114,9 +114,9 @@ document.addEventListener('DOMContentLoaded', async function() {
                 bannerContainer.appendChild(imgBanner);
             }
         }
-        // Если баннера нет, контейнер останется пустым и будет скрыт CSS
+        
 
-        // 3. Описание (если нет — скрываем)
+        
         const descriptionEl = document.querySelector('.description');
         if (devData.description) {
             descriptionEl.innerHTML = devData.description;
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             descriptionEl.style.display = 'none';
         }
 
-        // 4. Контакты (если нет — скрываем)
+        
         const contactsContainer = document.querySelector('.contacts');
         if (devData.contacts && devData.contacts.length > 0) {
             contactsContainer.innerHTML = '';
@@ -148,26 +148,28 @@ document.addEventListener('DOMContentLoaded', async function() {
             contactsContainer.style.display = 'none';
         }
 
-        // 5. Скриншоты (если нет — скрываем)
+        
         const screensContainer = document.querySelector('.screens-container');
         const screensTrack = document.querySelector('.screens-track');
         if (devData.screens && devData.screens.length > 0) {
         screensTrack.innerHTML = '';
         devData.screens.forEach((screen, index) => {
             const img = document.createElement('img');
-            img.src = screen;
+            img.src = screen.startsWith('http') || screen.startsWith('/')
+                ? screen
+                : `assets/pages/devs/${devId}/imgs/screens/${screen}`;
             img.alt = ``;
             img.className = 'screen';
-            // Добавляем анимацию появления с задержкой
+            
             setTimeout(() => {
                 img.classList.add('show', 'fade-in-screen');
-            }, index * 150); // Задержка между анимациями
+            }, index * 150); 
             screensTrack.appendChild(img);
         });
-        // Дублирование для бесконечной прокрутки
+        
         screensTrack.innerHTML += screensTrack.innerHTML;
 
-        // Эффекты при наведении
+        
         document.querySelectorAll('.screen').forEach(screen => {
             screen.addEventListener('mouseenter', () => {
                 screen.style.transform = 'scale(1.08)';
@@ -184,7 +186,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         screensContainer.style.display = 'none';
     }
 
-        // 6. Дата (всегда отображается, но текст зависит от наличия данных)
+        
         const dataEl = document.querySelector('.data');
         
         dataEl.textContent = devData.data
@@ -194,7 +196,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             ? `*Данные ${devData.data} года` 
             : '';
 
-        // 7. Совместные игры (если нет — скрываем блок)
+        
         const gamesTitle = document.querySelector('.games-title');
         const gamesContainer = document.querySelector('.games-container');
         const gamesSection = document.querySelector('.games-section');
@@ -211,38 +213,13 @@ document.addEventListener('DOMContentLoaded', async function() {
                 gameCard.className = `game scale-in anim-delay-${index + 3}`;
                 gameCard.href = `game.html?gameId=${game.id}`;
                 
-                // Проверяем, является ли постер видео (.mp4)
-                if (game.poster) {
-                    const posterPath = `games/${game.id}/${game.poster}`;
-                    const isVideo = game.poster.endsWith('.mp4');
-                    
-                    if (isVideo) {
-                        // Создаем видео-постер
-                        const videoPoster = document.createElement('video');
-                        videoPoster.className = 'poster';
-                        videoPoster.autoplay = true;
-                        videoPoster.loop = true;
-                        videoPoster.muted = true;
-                        videoPoster.playsInline = true;
-                        videoPoster.innerHTML = `<source src="${posterPath}" type="video/mp4">`;
-                        gameCard.appendChild(videoPoster);
-                        
-                        // Добавляем стили для плавности
-                        videoPoster.style.width = '100%';
-                        videoPoster.style.height = '100%';
-                        videoPoster.style.objectFit = 'cover';
-                        videoPoster.style.borderRadius = '15px';
-                    } else {
-                        // Обычный изображение-постер
-                        const posterImg = document.createElement('img');
-                        posterImg.src = posterPath;
-                        posterImg.className = 'poster';
-                        posterImg.alt = ``;
-                        gameCard.appendChild(posterImg);
-                    }
-                }
+                const posterImg = document.createElement('img');
+                posterImg.src = `assets/pages/games/${game.id}/poster.png`;
+                posterImg.className = 'poster';
+                posterImg.alt = '';
+                gameCard.appendChild(posterImg);
                 
-                // Оверлей и название
+                
                 const overlay = document.createElement('div');
                 overlay.className = 'overlay';
                 gameCard.appendChild(overlay);
@@ -252,7 +229,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                 nameEl.textContent = game.name;
                 gameCard.appendChild(nameEl);
                 
-                // Теги
+                
                 if (game.tags && game.tags.length > 0) {
                     const tagsList = document.createElement('ul');
                     tagsList.className = 'tags';

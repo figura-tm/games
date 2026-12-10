@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       screenshots = game.screens
         .filter(screen => typeof screen === 'string' && screen.trim())
-        .map(screen => `assets/pages/games/${id}/screens/${screen}`);
+        .map(screen => `assets/pages/games/${id}/imgs/screens/${screen}`);
     } else {
       const devsResponse = await fetch('json/devs.json');
       if (!devsResponse.ok) throw new Error(`Failed to load developers: ${devsResponse.status}`);
@@ -49,14 +49,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       const configuredScreens = Array.isArray(devs[id]?.screens)
         ? devs[id].screens
           .filter(screen => typeof screen === 'string' && screen.trim())
-          .map(screen => `assets/pages/devs/${id}/screens/${screen}`)
+          .map(screen => `assets/pages/devs/${id}/imgs/screens/${screen}`)
         : [];
       const configuredScreenSet = new Set(configuredScreens);
       const gameScreens = Object.entries(projects)
         .filter(([, game]) => Array.isArray(game.dev) && game.dev.includes(id))
         .flatMap(([gameId, game]) => (Array.isArray(game.screens) ? game.screens : [])
           .filter(screen => typeof screen === 'string' && screen.trim())
-          .map(screen => `assets/pages/games/${gameId}/screens/${screen}`))
+          .map(screen => `assets/pages/games/${gameId}/imgs/screens/${screen}`))
         .filter(screen => !configuredScreenSet.has(screen));
 
       const randomGameScreens = [...new Set(gameScreens)];
@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-// Локалные функции блокировки прокрутки для модального окна скриншотов
+
 let _ss_lockY = 0;
 function lockBodyScroll() {
   _ss_lockY = window.scrollY || window.pageYOffset;

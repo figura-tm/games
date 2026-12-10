@@ -3,20 +3,20 @@ class ImageSlider {
         this.slides = document.querySelectorAll('.screen');
         this.indicators = document.querySelectorAll('.indicator');
         this.currentIndex = 0;
-        this.animationDuration = 800; // Должно совпадать с CSS
+        this.animationDuration = 800; 
         
         this.init();
     }
     
     init() {
-        // Показываем первый слайд
+        
         this.slides[0].classList.add('active');
         
-        // Назначаем обработчики для стрелок
+        
         document.querySelector('.left-arrow').addEventListener('click', () => this.prev());
         document.querySelector('.right-arrow').addEventListener('click', () => this.next());
         
-        // Назначаем обработчики для индикаторов
+        
         this.indicators.forEach(indicator => {
             indicator.addEventListener('click', () => {
                 const index = parseInt(indicator.dataset.index);
@@ -24,10 +24,10 @@ class ImageSlider {
             });
         });
         
-        // Автопереключение
+        
         this.startAutoSlide();
         
-        // Пауза при наведении
+        
         document.querySelector('.screens-container').addEventListener('mouseenter', () => {
             this.stopAutoSlide();
         });
@@ -43,14 +43,14 @@ class ImageSlider {
         const currentSlide = this.slides[this.currentIndex];
         const nextSlide = this.slides[index];
         
-        // Начинаем анимацию
+        
         currentSlide.classList.remove('active');
         nextSlide.classList.add('active');
         
-        // Обновляем текущий индекс
+        
         this.currentIndex = index;
         
-        // Обновляем индикаторы
+        
         this.updateIndicators();
     }
     
@@ -82,7 +82,7 @@ class ImageSlider {
     }
 }
 
-// Инициализация слайдера
+
 document.addEventListener('DOMContentLoaded', () => {
     new ImageSlider();
 });

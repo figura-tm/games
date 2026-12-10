@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     if (featured && featured.trailer && featured.trailer.preview) {
-      applyFeaturedBackground(`assets/pages/games/${featured.id}/previews/${featured.trailer.preview}`);
+      applyFeaturedBackground(`assets/pages/games/${featured.id}/imgs/previews/${featured.trailer.preview}`);
     }
 
     const listTrailers = allTrailers.slice(1);
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       previewContainer.className = 'preview-container';
 
       const previewImg = document.createElement('img');
-      previewImg.src = `assets/pages/games/${id}/previews/${trailer.preview}`;
+      previewImg.src = `assets/pages/games/${id}/imgs/previews/${trailer.preview}`;
       previewImg.alt = trailer.title;
       previewImg.className = 'preview-img';
       previewContainer.appendChild(previewImg);
@@ -151,10 +151,8 @@ document.addEventListener('DOMContentLoaded', async function () {
       const handleClick = () => {
         const trailerSrc = `assets/pages/games/${id}/trailers/${trailer.file}`;
         const posterSrc = trailer.preview
-          ? `assets/pages/games/${id}/previews/${trailer.preview}`
-          : project.poster
-            ? `assets/pages/games/${id}/${project.poster}`
-            : '';
+          ? `assets/pages/games/${id}/imgs/previews/${trailer.preview}`
+          : `assets/pages/games/${id}/poster.png`;
         const trailerTitle = trailer.title || 'Трейлер';
         window.videoPlayer.play(trailerSrc, posterSrc, trailerTitle, id, false, project.name);
       };
@@ -284,7 +282,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       previewContainer.className = 'featured-preview-container';
 
       const previewImg = document.createElement('img');
-      previewImg.src = `assets/pages/games/${id}/previews/${trailer.preview}`;
+      previewImg.src = `assets/pages/games/${id}/imgs/previews/${trailer.preview}`;
       previewImg.alt = trailer.title;
       previewImg.className = 'featured-preview-img';
       previewContainer.appendChild(previewImg);
@@ -316,7 +314,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       previewContainer.appendChild(previewVideo);
 
       const pauseIcon = document.createElement('i');
-      // pauseIcon.className = 'fas fa-play-circle pause-icon';
+      
       previewContainer.appendChild(pauseIcon);
 
       let previewTimeout = null;
@@ -357,7 +355,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         try {
           await previewVideo.play();
         } catch (error) {
-          // Автозапуск может быть заблокирован, но видео остаётся готовым для показа.
+          
         }
       };
 
@@ -423,10 +421,8 @@ document.addEventListener('DOMContentLoaded', async function () {
       const handleClick = () => {
         const trailerSrc = `assets/pages/games/${id}/trailers/${trailer.file}`;
         const posterSrc = trailer.preview
-          ? `assets/pages/games/${id}/previews/${trailer.preview}`
-          : project.poster
-            ? `assets/pages/games/${id}/${project.poster}`
-            : '';
+          ? `assets/pages/games/${id}/imgs/previews/${trailer.preview}`
+          : `assets/pages/games/${id}/poster.png`;
         const trailerTitle = trailer.title || 'Трейлер';
         window.videoPlayer.play(trailerSrc, posterSrc, trailerTitle, id, false, project.name);
       };

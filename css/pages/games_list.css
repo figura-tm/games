@@ -1,4 +1,4 @@
-/* Анимации */
+
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -24,7 +24,7 @@
     100% { background-position: -200% 0%; }
 }
 
-/* Навигация */
+
 .nav-links li:nth-child(1) a {
     border-bottom: #fff solid 2px;
     padding-bottom: 7px;
@@ -34,7 +34,7 @@
     border-color: rgb(213, 162, 101);
 }
 
-/* Секция тегов */
+
 .tags-section {
     max-width: 700px;
     margin: 120px auto 0;
@@ -104,7 +104,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Мобильное меню */
+
 .mobile-tags-wrapper {
     display: none;
     position: relative;
@@ -155,7 +155,7 @@
     transform: rotate(180deg);
 }
 
-/* Контейнер игр */
+
 .games-container {
     display: flex;
     justify-content: center;
@@ -286,7 +286,7 @@
     opacity: 1;
 }
 
-/* Адаптив */
+
 @media (max-width: 600px) {
     .tags-filter {
         display: none;

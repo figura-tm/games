@@ -26,6 +26,7 @@ class VideoPlayer {
     this.currentGameName = '';
     this.currentVideoTitle = '';
     this.currentPoster = '';
+    this.isTrailersPage = window.location.pathname.endsWith('/trailers.html');
 
     this.hideControlsTimeout = null;
 
@@ -87,11 +88,11 @@ class VideoPlayer {
       if (e.target === this.modal) this.close();
     });
 
-    // On mobile, tapping the video toggles play/pause inside the already opened fullscreen modal.
+    
     this.video.addEventListener('click', () => {
       this.togglePlay();
     });
-    // Prevent duplicate handlers on touch devices
+    
     this.video.addEventListener('touchend', (e) => {
       e.stopPropagation();
     }, { passive: true });
@@ -116,6 +117,13 @@ class VideoPlayer {
 
     this.video.addEventListener('ended', () => {
       if (this.videoContainer) this.videoContainer.classList.remove('paused');
+      if (this.isTrailersPage) this.showEndOverlay();
+    });
+
+    this.video.addEventListener('seeking', () => {
+      if (this.endOverlay && this.endOverlay.classList.contains('active')) {
+        this.hideEndOverlay();
+      }
     });
 
     this.video.addEventListener('timeupdate', () => {
@@ -174,7 +182,7 @@ class VideoPlayer {
     this.video.volume = 1;
     this.volumeBar.style.setProperty('--volume-progress', '100');
 
-    // Adjust visible controls after initialization
+    
     this.applyMobileControlVisibility();
 
   }
@@ -189,7 +197,7 @@ class VideoPlayer {
         if (this.fullscreenBtn) this.fullscreenBtn.style.display = '';
       }
     } catch (e) {
-      // silent
+      
     }
   }
 
@@ -208,7 +216,7 @@ class VideoPlayer {
       else if (e.changedTouches && e.changedTouches[0]) x = e.changedTouches[0].clientX;
     }
 
-    // If in fullscreen and we have coordinates, hide controls when cursor is on left side
+    
     if (isFs && x !== null) {
       const threshold = Math.min(5, Math.floor(window.innerWidth * 0.18));
       if (x < threshold) {
@@ -256,12 +264,15 @@ class VideoPlayer {
   showEndOverlay() {
     if (!this.endOverlay) return;
 
-    this.video.classList.add('video-ended');
+    if (this.videoContainer) this.videoContainer.classList.add('video-ended');
     this.endOverlay.classList.add('active');
 
     if (this.endOverlayCover) {
-      if (this.currentPoster) {
-        this.endOverlayCover.src = this.currentPoster;
+      const poster = this.currentGameId
+        ? `assets/pages/games/${this.currentGameId}/poster.png`
+        : this.currentPoster;
+      if (poster) {
+        this.endOverlayCover.src = poster;
         this.endOverlayCover.alt = `${this.currentGameName || this.currentVideoTitle || 'Игра'} — обложка`;
         this.endOverlayCover.style.display = 'block';
       } else {
@@ -287,7 +298,7 @@ class VideoPlayer {
     if (this.endOverlay) {
       this.endOverlay.classList.remove('active');
     }
-    this.video.classList.remove('video-ended');
+    if (this.videoContainer) this.videoContainer.classList.remove('video-ended');
   }
 
   togglePlay() {
@@ -307,6 +318,14 @@ class VideoPlayer {
 
   toggleFullscreen() {
     if (this.isMobileDevice()) {
+      const isMobileFullscreen = this.fullscreenContainer.classList.contains('mobile-fullscreen');
+      if (isMobileFullscreen && document.fullscreenElement === this.modal && document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (isMobileFullscreen && document.webkitFullscreenElement === this.modal && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+      this.handleMobileFullscreenFallback(!isMobileFullscreen);
+      if (isMobileFullscreen) this.exitLandscape();
       return;
     }
 
@@ -351,18 +370,40 @@ class VideoPlayer {
       this.fullscreenContainer.classList.add('mobile-fullscreen');
       document.body.style.overflow = 'hidden';
       if (this.isMobileDevice()) {
-        this.enterLandscape();
+        const requestFullscreen = this.modal.requestFullscreen || this.modal.webkitRequestFullscreen;
+        if (requestFullscreen) {
+          try {
+            const result = requestFullscreen.call(this.modal);
+            if (result && typeof result.then === 'function') {
+              result.then(() => this.enterLandscape()).catch(error => {
+                console.warn('Native fullscreen unavailable; using the mobile fullscreen layout.', error);
+                this.enterLandscape();
+              });
+            } else {
+              this.enterLandscape();
+            }
+          } catch (error) {
+            console.warn('Native fullscreen unavailable; using the mobile fullscreen layout.', error);
+            this.enterLandscape();
+          }
+        } else {
+          this.enterLandscape();
+        }
       }
     } else {
       this.fullscreenContainer.classList.remove('mobile-fullscreen');
       document.body.style.overflow = '';
     }
-    // Apply rotation class for fallback on mobile
-    if (this.isMobileDevice()) {
-      if (enable) this.fullscreenContainer.classList.add('mobile-rotated');
-      else this.fullscreenContainer.classList.remove('mobile-rotated');
-    }
+    
+    this.updateMobileRotation();
     this.onFullscreenChange();
+  }
+
+  updateMobileRotation() {
+    if (!this.isMobileDevice() || !this.fullscreenContainer) return;
+    const shouldRotate = this.fullscreenContainer.classList.contains('mobile-fullscreen') &&
+      window.innerHeight > window.innerWidth;
+    this.fullscreenContainer.classList.toggle('mobile-rotated', shouldRotate);
   }
 
   onFullscreenChange() {
@@ -371,32 +412,36 @@ class VideoPlayer {
     this.fullscreenBtn.innerHTML = `<i class="fas ${icon}"></i>`;
     this.showControls();
     this.handleOrientation();
-    // Re-apply control visibility in case device/orientation changed
+    
     this.applyMobileControlVisibility();
-    // On mobile devices, when entering fullscreen ensure rotated layout for landscape
-    if (this.isMobileDevice()) {
-      if (isFullscreen) {
-        this.fullscreenContainer.classList.add('mobile-rotated');
-      } else {
-        this.fullscreenContainer.classList.remove('mobile-rotated');
-      }
-    }
-    // keep controls-visible state; showControls() handles adding/removing classes
+    this.updateMobileRotation();
   }
 
   enterLandscape() {
-    if ('orientation' in screen) {
-      screen.orientation.lock('landscape').catch(() => {
+    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+      try {
+        const result = screen.orientation.lock('landscape');
+        if (result && typeof result.catch === 'function') {
+          result.catch(() => this.handleOrientation());
+        } else {
+          this.handleOrientation();
+        }
+      } catch (error) {
+        console.warn('Screen orientation lock unavailable; using the fullscreen layout.', error);
         this.handleOrientation();
-      });
+      }
     } else {
       this.handleOrientation();
     }
   }
 
   exitLandscape() {
-    if ('orientation' in screen) {
-      screen.orientation.unlock();
+    if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+      try {
+        screen.orientation.unlock();
+      } catch (error) {
+        console.warn('Could not unlock screen orientation.', error);
+      }
     }
     this.hideRotateHint();
   }
@@ -404,6 +449,7 @@ class VideoPlayer {
   handleOrientation() {
     const isMobile = window.innerWidth <= 768;
     const isPortrait = window.innerHeight > window.innerWidth;
+    this.updateMobileRotation();
 
     if (isMobile && this.modal.classList.contains('active')) {
       if (isPortrait && !this.isFullscreen()) {
@@ -415,7 +461,7 @@ class VideoPlayer {
       this.hideRotateHint();
     }
 
-    // Also update control visibility when orientation/size changes
+    
     this.applyMobileControlVisibility();
   }
 
@@ -465,14 +511,13 @@ class VideoPlayer {
 
     this.lockBodyScroll();
     this.modal.classList.add('active');
+    if (this.isMobileDevice()) {
+      this.handleMobileFullscreenFallback(true);
+    }
     this.video.load();
 
     if (this.videoContainer) {
       this.videoContainer.classList.add('paused');
-    }
-
-    if (this.isMobileDevice()) {
-      this.fullscreenContainer.classList.remove('mobile-fullscreen', 'mobile-rotated');
     }
 
     this.video.onloadedmetadata = () => {
@@ -589,7 +634,7 @@ class VideoPlayer {
 
       case 'Escape':
         if (this.isFullscreen()) {
-          // show controls before exiting fullscreen so user sees them
+          
           this.showControls();
           if (this.fullscreenContainer) {
             this.fullscreenContainer.classList.remove('hide-left');

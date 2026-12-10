@@ -1,4 +1,4 @@
-// js/main/preloader.js
+
 function initPreloader() {
     window.addEventListener('load', () => {
         const preloader = document.querySelector('#preloader-container') || document.querySelector('.preloader');

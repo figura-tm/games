@@ -1,4 +1,4 @@
-// js/main/animations.js
+
 function initAnimations() {
     const elements = document.querySelectorAll('.content-card, .header-games, .latest-news-card');
 

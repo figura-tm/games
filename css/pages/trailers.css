@@ -198,9 +198,9 @@ body.no-trailers-page .trailers-container {
     width: 100%;
 }
 
-/* ... существующий код выше ... */
 
-/* Адаптация для планшетов и мобильных */
+
+
 @media (max-width: 1200px) {
   .trailers-wrapper {
     width: 100%;

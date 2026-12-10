@@ -56,7 +56,7 @@
             const screenPaths = [];
             for (const [gameId, game] of Object.entries(data.projects || {})) {
                 if (game.visible !== true || !Array.isArray(game.screens)) continue;
-                const basePath = `assets/pages/games/${gameId}/screens/`;
+                const basePath = `assets/pages/games/${gameId}/imgs/screens/`;
                 for (const screen of game.screens) {
                     if (typeof screen === 'string' && screen.trim()) {
                         screenPaths.push(`${basePath}${screen}`);

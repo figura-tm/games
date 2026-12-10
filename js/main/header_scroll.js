@@ -1,4 +1,4 @@
-// js/main/header_scroll.js
+
 function initHeaderScroll() {
     const header = document.querySelector('header');
     if (!header) return;

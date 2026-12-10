@@ -1,4 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
+  async function applyPosterGradient(posterPath) {
+    try {
+      const image = new Image();
+      image.src = posterPath;
+      await image.decode();
+
+      const scale = Math.min(1, 64 / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Не удалось создать canvas для постера');
+
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let red = 0;
+      let green = 0;
+      let blue = 0;
+      let count = 0;
+
+      for (let i = 0; i < pixels.length; i += 4) {
+        const brightness = (pixels[i] * 299 + pixels[i + 1] * 587 + pixels[i + 2] * 114) / 1000;
+        if (pixels[i + 3] === 0 || brightness < 48) continue;
+        red += pixels[i];
+        green += pixels[i + 1];
+        blue += pixels[i + 2];
+        count++;
+      }
+
+      if (count === 0) throw new Error('В постере нет непрозрачных пикселей');
+
+      red = Math.round(red / count);
+      green = Math.round(green / count);
+      blue = Math.round(blue / count);
+      document.body.style.setProperty('--game-poster-average-color', `${red}, ${green}, ${blue}`);
+    } catch (error) {
+      console.error('Не удалось создать градиент по цвету постера:', error);
+    }
+  }
+
   const urlParams = new URLSearchParams(window.location.search);
   const gameId = urlParams.get('id');
 
@@ -16,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const minecraftInsideOption = document.getElementById('minecraft-inside-option');
   const gameLink = document.getElementById('game-link');
 
-  // Настройки GitHub
+  
   const GITHUB_OWNER = 'mijaster';
   const GITHUB_REPO = 'projects';
   const GITHUB_BRANCH = 'main';
@@ -39,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Локальные функции блокировки прокрутки
+  
   let _dl_lockY = 0;
   function lockBodyScroll() {
     _dl_lockY = window.scrollY || window.pageYOffset;
@@ -116,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!game || !game.downloadable) return;
 
-    // Добавляем класс анимации
+    
     gameLink.classList.add('loading');
 
     const direct = game.downloadLinks?.direct;
@@ -131,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
           finalUrl = getDirectDownloadLink(direct, gameId);
         }
         
-        // Небольшая задержка для визуального эффекта, затем открытие
+        
         setTimeout(() => {
           window.open(finalUrl, '_blank');
           gameLink.classList.remove('loading');
@@ -163,11 +203,11 @@ document.addEventListener('DOMContentLoaded', () => {
           directBtn.textContent = 'прямое';
         }
 
-        // Показываем модалку, убираем загрузку с основной кнопки
+        
         downloadModal.style.display = 'flex';
         lockBodyScroll();
         
-        // Убираем анимацию сразу, так как действие перешло к выбору в модалке
+        
         gameLink.classList.remove('loading');
         
         requestAnimationFrame(() => {
@@ -223,17 +263,9 @@ document.addEventListener('DOMContentLoaded', () => {
       gameInfoContainer.insertBefore(versionEl, rightPart);
     }
     if (game.players) {
-      const { min, max } = game.players;
-      let playersText = '';
-      if (min === 1 && max === 1) playersText = '1 игрок';
-      else if (min === 1) playersText = `до ${max}`;
-      else if (min && max) playersText = `от ${min} до ${max}`;
-      else if (min) playersText = `от ${min}`;
-      else if (max) playersText = `до ${max}`;
-
-      if (playersText) {
+      if (typeof game.players === 'string' && game.players.trim()) {
         const playersEl = document.createElement('p');
-        playersEl.innerHTML = `<p>Кол-во игроков: ${playersText}</p>`;
+        playersEl.textContent = `Кол-во игроков: ${game.players}`;
         playersEl.classList.add('game-info-item');
         gameInfoContainer.insertBefore(playersEl, rightPart);
       }
@@ -275,32 +307,10 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('game-status').style.display = "none";
           }
 
-          const background = document.getElementById('game-background');
-          const bgPath = game.indexPage?.backgroundPath;
-          if (bgPath) {
-            if (bgPath.endsWith('.mp4')) {
-              background.innerHTML = `
-                <video autoplay muted loop playsinline>
-                  <source src="assets/pages/games/${gameId}/${bgPath}" type="video/mp4">
-                </video>
-              `;
-            } else {
-              background.style.backgroundImage = `url(assets/pages/games/${gameId}/${bgPath})`;
-              background.style.opacity = game.indexPage.opacity || 1;
-            }
-          }
-
           const poster = document.getElementById('game-poster');
-          const posterPath = game.poster;
-          if (posterPath.endsWith('.mp4')) {
-            poster.innerHTML = `
-              <video autoplay muted loop playsinline>
-                <source src="assets/pages/games/${gameId}/${posterPath}" type="video/mp4">
-              </video>
-            `;
-          } else {
-            poster.style.backgroundImage = `url(assets/pages/games/${gameId}/${posterPath})`;
-          }
+          const posterPath = `assets/pages/games/${gameId}/poster.png`;
+          poster.style.backgroundImage = `url("${posterPath}")`;
+          applyPosterGradient(posterPath);
 
           const tagsContainer = document.getElementById('game-tags');
           tagsContainer.innerHTML = game.tags.map(tag => `<li>${tag}</li>`).join('');

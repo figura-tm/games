@@ -7,20 +7,22 @@ document.addEventListener('DOMContentLoaded', function() {
             const overlay = document.querySelector('.banner-container .overlay');
             const bannerLogo = document.querySelector('.banner-logo');
 
-            // Проверка на существование элементов
+            
             if (!bannerWrapper || !bannerContainer) {
                 console.warn('Banner elements not found');
                 return;
             }
 
-            // Установка прозрачности
+            
             const opacity = parseFloat(config.opacity);
             if (!isNaN(opacity)) {
                 bannerWrapper.style.opacity = opacity;
             }
 
             if (config.file) {
-                const isVideo = /\.(mp4|webm|mov)$/i.test(config.file);
+                const isVideo = typeof config.isVideo === 'boolean'
+                    ? config.isVideo
+                    : /\.(mp4|webm|mov)$/i.test(config.file);
                 
                 if (isVideo) {
                     bannerWrapper.innerHTML = `
@@ -43,10 +45,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         video.style.webkitMaskImage = 'none';
                     }
 
-                    // Анимация масштабирования
+                    
                     bannerWrapper.style.transform = 'scale(1.1) translateY(15px)';
                     
-                    // Сброс трансформации при наведении — через CSS предпочтительнее, но можно и так:
+                    
                     bannerWrapper.addEventListener('mouseenter', () => {
                         bannerWrapper.style.transform = 'scale(1) translateY(0)';
                     });
@@ -54,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         bannerWrapper.style.transform = 'scale(1.1) translateY(15px)';
                     });
 
-                    // Коррекция отступа для контента
+                    
                     const contentSection = document.querySelector('.content-section');
                     if (contentSection) {
                         contentSection.style.paddingTop = '50px';
@@ -64,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
 
-            // Создание текстового блока
+            
             const textContainer = document.createElement('div');
             textContainer.className = 'banner-text-container';
 
@@ -103,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 textContainer.appendChild(subtitleElement);
             }
 
-            // Скрытие стандартного оверлея и логотипа
+            
             if (config.hideDefaultOverlay) {
                 if (overlay) overlay.style.display = 'none';
                 if (bannerLogo) bannerLogo.style.display = 'none';

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         const now = Date.now();
 
         const validGames = Object.entries(projects)
-            .filter(([id, game]) => game.indexPage?.backgroundPath)
+            .filter(([id, game]) => game.indexPage)
             .map(([id, game]) => ({ id, ...game }))
             .filter(game => {
                 const revealDate = parseAsMskTime(game.revealDate);
@@ -62,17 +62,31 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 function parseAsMskTime(isoString) {
     if (typeof isoString !== 'string') return NaN;
-    const clean = isoString.trim().replace('Z', '');
-    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(clean)) return NaN;
-    const parts = clean.split('T');
-    if (parts.length !== 2) return NaN;
-    const [datePart, timePart] = parts;
-    const dateSegments = datePart.split('-').map(Number);
-    const timeSegments = timePart.split(':').map(Number);
-    if (dateSegments.length < 3 || timeSegments.length < 3) return NaN;
-    const [year, month, day] = dateSegments;
-    const [hours, minutes, seconds] = timeSegments;
-    if (!year || !month || !day) return NaN;
+    const clean = isoString.trim();
+    const simpleDate = clean.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?$/);
+    if (simpleDate) {
+        const [, dayText, monthText, yearText, hoursText = '0', minutesText = '0'] = simpleDate;
+        const day = Number(dayText);
+        const month = Number(monthText);
+        const year = Number(yearText);
+        const hours = Number(hoursText);
+        const minutes = Number(minutesText);
+        const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        if (month < 1 || month > 12 || day < 1 || day > daysInMonth || hours > 23 || minutes > 59) return NaN;
+        return Date.UTC(year, month - 1, day, hours - 3, minutes);
+    }
+
+    const legacyDate = clean.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/);
+    if (!legacyDate) return NaN;
+    const [, yearText, monthText, dayText, hoursText, minutesText, secondsText] = legacyDate;
+    const year = Number(yearText);
+    const month = Number(monthText);
+    const day = Number(dayText);
+    const hours = Number(hoursText);
+    const minutes = Number(minutesText);
+    const seconds = Number(secondsText);
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    if (month < 1 || month > 12 || day < 1 || day > daysInMonth || hours > 23 || minutes > 59 || seconds > 59) return NaN;
     return Date.UTC(year, month - 1, day, hours - 3, minutes, seconds);
 }
 
@@ -88,28 +102,15 @@ function createGameElement(game, tagsList) {
     gameContainer.className = 'game-container';
 
     const backgroundPath = game.indexPage.backgroundPath;
-    const isVideo = backgroundPath.endsWith('.mp4') || backgroundPath.endsWith('.webm');
 
     const opacity = game.indexPage.opacity ?? 1;
 
-    if (isVideo) {
-        const video = document.createElement('video');
-        video.src = backgroundPath;
-        video.autoplay = true;
-        video.loop = true;
-        video.muted = true;
-        video.playsInline = true;
-        video.className = 'background';
-        video.style.opacity = opacity;
-        gameContainer.appendChild(video);
-    } else {
-        const img = document.createElement('img');
-        img.src = backgroundPath;
-        img.alt = '';
-        img.className = 'background';
-        img.style.opacity = opacity;
-        gameContainer.appendChild(img);
-    }
+    const img = document.createElement('img');
+    img.src = backgroundPath;
+    img.alt = '';
+    img.className = 'background';
+    img.style.opacity = opacity;
+    gameContainer.appendChild(img);
 
     const gameContent = document.createElement('div');
     gameContent.className = 'game-content';
@@ -187,27 +188,11 @@ function createGameElement(game, tagsList) {
         const gamePoster = document.createElement('div');
         gamePoster.className = 'game-poster';
 
-        if (game.poster) {
-            const isPosterVideo = game.poster.endsWith('.mp4') || game.poster.endsWith('.webm');
-            const posterPath = `assets/pages/games/${game.id}/${game.poster}`;
-
-            if (isPosterVideo) {
-                const posterVideo = document.createElement('video');
-                posterVideo.src = posterPath;
-                posterVideo.autoplay = true;
-                posterVideo.loop = true;
-                posterVideo.muted = true;
-                posterVideo.playsInline = true;
-                posterVideo.className = 'poster';
-                gamePoster.appendChild(posterVideo);
-            } else {
-                const posterImg = document.createElement('img');
-                posterImg.src = posterPath;
-                posterImg.alt = '';
-                posterImg.className = 'poster';
-                gamePoster.appendChild(posterImg);
-            }
-        }
+        const posterImg = document.createElement('img');
+        posterImg.src = `assets/pages/games/${game.id}/poster.png`;
+        posterImg.alt = '';
+        posterImg.className = 'poster';
+        gamePoster.appendChild(posterImg);
 
         rightPart.appendChild(gamePoster);
 

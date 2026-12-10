@@ -103,20 +103,15 @@ document.addEventListener('DOMContentLoaded', () => {
             avatar.className = 'team-member-avatar';
             const initials = member.name.trim().charAt(0).toUpperCase();
 
-            if (typeof member.avatar === 'string' && member.avatar.trim()) {
-              const image = document.createElement('img');
-              image.src = `assets/pages/devs/${devId}/screens/members/${member.avatar}`;
-              image.alt = '';
-              image.onerror = () => {
-                image.remove();
-                avatar.textContent = initials;
-                avatar.classList.add('is-placeholder');
-              };
-              avatar.appendChild(image);
-            } else {
+            const image = document.createElement('img');
+            image.src = `assets/pages/devs/${devId}/imgs/screens/members/${encodeURIComponent(member.name.trim())}.png`;
+            image.alt = '';
+            image.onerror = () => {
+              image.remove();
               avatar.textContent = initials;
               avatar.classList.add('is-placeholder');
-            }
+            };
+            avatar.appendChild(image);
 
             const identity = document.createElement('div');
             identity.className = 'team-member-identity';

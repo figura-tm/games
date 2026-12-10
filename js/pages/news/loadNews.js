@@ -38,11 +38,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     modalDate.textContent = formatDate(article.date);
     modalBody.innerHTML = article.content;
 
-    // Очистка предыдущего медиа
+    
     modalMedia.innerHTML = '';
     modalLinks.innerHTML = '';
 
-    // Обработка ссылок
+    
     if (Array.isArray(article.links)) {
       article.links.forEach(link => {
         const a = document.createElement('a');
@@ -54,9 +54,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
-    // Проверка: видео или галерея?
+    
     if (article.video) {
-      // Локальное видео
+      
       const video = document.createElement('video');
       video.src = article.video;
       video.controls = true;
@@ -64,10 +64,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       video.style.borderRadius = '8px';
       modalMedia.appendChild(video);
 
-      // Автовоспроизведение (опционально)
+      
       video.onloadeddata = () => video.play().catch(e => console.warn("Autoplay blocked:", e));
     } else if (Array.isArray(article.images) && article.images.length > 0) {
-      // Галерея — полноширинный слайдер с поддержкой свайпа
+      
       const wrapper = document.createElement('div');
       wrapper.className = 'gallery-wrapper';
 
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         slider.appendChild(slide);
       });
 
-      // Кнопки навигации
+      
       const prevBtn = document.createElement('button');
       prevBtn.className = 'gallery-nav-button prev';
       prevBtn.innerHTML = '&#10094;';
@@ -108,12 +108,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         scrollGallery(1, slider);
       };
 
-      // Счётчик изображений
+      
       const counter = document.createElement('div');
       counter.className = 'gallery-counter';
       updateCounter(counter, 1, article.images.length);
 
-      // Отслеживание текущего изображения при скролле
+      
       slider.addEventListener('scroll', () => {
         const scrollLeft = slider.scrollLeft;
         const slideWidth = slider.offsetWidth;
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateCounter(counter, imageIndex + 1, article.images.length);
       });
 
-      // Touch-события для свайпа
+      
       slider.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
       }, false);
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         handleSwipe(slider);
       }, false);
 
-      // Предотвращение прокрутки страницы при скролле галереи
+      
       slider.addEventListener('touchmove', (e) => {
         if (slider.scrollWidth > slider.clientWidth) {
           e.stopPropagation();
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       modalMedia.appendChild(wrapper);
       modalMedia.appendChild(counter);
 
-      // Скрыть кнопки навигации на очень узких экранах если есть поддержка touch
+      
       if (window.matchMedia('(max-width: 480px) and (hover: none)').matches) {
         prevBtn.style.opacity = '0.6';
         nextBtn.style.opacity = '0.6';
@@ -169,10 +169,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (Math.abs(diff) > swipeThreshold) {
       if (diff > 0) {
-        // Свайп влево — следующее изображение
+        
         scrollGallery(1, slider);
       } else {
-        // Свайп вправо — предыдущее изображение
+        
         scrollGallery(-1, slider);
       }
     }
@@ -182,16 +182,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     counterElement.textContent = `${current} / ${total}`;
   }
 
-  // Закрытие модального окна
+  
   document.querySelector('.close').addEventListener('click', () => {
     modal.classList.add('hidden');
     unlockBodyScroll();
-    // Остановить видео при закрытии
+    
     const video = modalMedia.querySelector('video');
     if (video) video.pause();
   });
 
-  // Блокировка прокрутки тела страницы при открытом модальном окне
+  
   let _scrollLockY = 0;
   function lockBodyScroll() {
     _scrollLockY = window.scrollY || window.pageYOffset;

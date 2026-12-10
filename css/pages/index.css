@@ -497,12 +497,12 @@ main {
     max-width: calc(100% - 60px);
     margin: 0 auto;
     display: flex;
-    gap: 0; /* Remove gap since we're overlapping */
+    gap: 0; 
     align-items: stretch;
     background: var(--card-bg);
     border-radius: var(--border-radius-md);
     overflow: hidden;
-    height: 280px; /* Fixed height as requested */
+    height: 280px; 
     min-height: 280px;
     animation: fadeInUp 1s ease;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
@@ -514,7 +514,7 @@ main {
     position: absolute;
     top: 30px;
     left: 30px;
-    /* background-color: var(--accent-color); */
+    
     border: var(--accent-color) 1px solid;
     color: white;
     padding: 8px 14px;
@@ -557,7 +557,7 @@ main {
     cursor: pointer;
 }
 
-/* Container for the cover image */
+
 .last-action-wrapper .action-cover {
     margin-left: -24%;
     width: 80%;
@@ -566,7 +566,7 @@ main {
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 1; /* Lower z-index to be behind the info */
+    z-index: 1; 
     mask-image: linear-gradient(to right, rgba(0,0,0,1), rgba(0,0,0,0) 80%);
     transition: filter 0.5s ease;
     filter: saturate(10%);
@@ -584,19 +584,19 @@ main {
     filter: saturate(100%);
 }
 
-/* Mask for the cover image transition */
+
 .last-action-wrapper .action-cover::after {
     content: '';
     position: absolute;
     top: 0;
     right: 0;
-    width: 60px; /* Width of the transition */
+    width: 60px; 
     height: 100%;
     pointer-events: none;
     z-index: 1;
 }
 
-/* Info section that works as an overlay */
+
 .last-action-wrapper .action-info {
     position: absolute;
     top: 0;
@@ -606,7 +606,7 @@ main {
     padding: 30px 35px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* Distribute space between content and actions */
+    justify-content: space-between; 
     background: transparent;
     z-index: 2;
 }
@@ -644,12 +644,12 @@ main {
 }
 
 .last-action-wrapper .action-text {
-    display: none; /* Hide the text under the title as requested */
+    display: none; 
 }
 
 .last-action-wrapper .action-actions {
-    align-self: flex-end; /* Align button to the right */
-    margin-top: auto; /* Push actions to the bottom */
+    align-self: flex-end; 
+    margin-top: auto; 
 }
 
 .last-action-wrapper .action-button {
@@ -955,7 +955,7 @@ main {
     width: 700px;
     height: auto;
     z-index: 2;
-    /* animation: float 5s infinite; */
+    
 }
 
 .many-btns {

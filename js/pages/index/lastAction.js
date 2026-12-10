@@ -12,7 +12,7 @@ export function loadLastAction() {
       if (!container) return;
       container.innerHTML = createLastActionHTML(latest);
       
-      // Apply average color to the card
+      
       const coverPath = getActionCoverPath(latest.gameId, latest.update);
       applyAverageColorToAction(latest.gameId, coverPath);
     })
@@ -63,7 +63,7 @@ function parseUpdateDate(dateValue) {
 
 function getActionCoverPath(gameId, update) {
   if (update.cover) {
-    return `assets/pages/games/${gameId}/screens/${update.cover}`;
+    return `assets/pages/games/${gameId}/imgs/${update.cover}`;
   }
 
   const imgsBlock = Array.isArray(update.blocks)
@@ -71,7 +71,7 @@ function getActionCoverPath(gameId, update) {
     : null;
 
   if (imgsBlock) {
-    return `assets/pages/games/${gameId}/screens/${imgsBlock.content[0]}`;
+    return `assets/pages/games/${gameId}/imgs/screens/${imgsBlock.content[0]}`;
   }
 
   return 'assets/images/default_cover.png';
@@ -135,33 +135,33 @@ function createLastActionHTML(latest) {
 }
 
 function applyAverageColorToAction(gameId, coverPath) {
-  // Create an offscreen image to calculate average color
+  
   const img = new Image();
-  img.crossOrigin = 'Anonymous'; // Handle CORS if image is from external domain
+  img.crossOrigin = 'Anonymous'; 
   img.src = coverPath;
 
   img.onload = function() {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     
-    // Optimization: Resize to a smaller size for faster processing 
-    // since we only need the average color, not pixel-perfect detail
+    
+    
     const scaleSize = 50; 
     canvas.width = scaleSize;
     canvas.height = scaleSize;
     
     ctx.drawImage(img, 0, 0, scaleSize, scaleSize);
     
-    // Get image data and calculate average color
+    
     const imageData = ctx.getImageData(0, 0, scaleSize, scaleSize);
     const data = imageData.data;
     
     let r = 0, g = 0, b = 0;
     let count = 0;
     
-    // Iterate through all pixels of the small canvas
+    
     for (let i = 0; i < data.length; i += 4) {
-      // Optional: Skip fully transparent pixels if the source image has transparency
+      
       if (data[i + 3] < 128) continue; 
 
       r += data[i];
@@ -170,47 +170,47 @@ function applyAverageColorToAction(gameId, coverPath) {
       count++;
     }
     
-    // Calculate average raw color
+    
     if (count > 0) {
       r = Math.floor(r / count);
       g = Math.floor(g / count);
       b = Math.floor(b / count);
     }
 
-    // --- MIXING LOGIC START ---
-    // Target overlay: rgba(15, 15, 15, 0.85)
+    
+    
     const overlayR = 15;
     const overlayG = 15;
     const overlayB = 15;
     const alpha = 0.95;
 
-    // Formula: Result = Source * (1 - alpha) + Overlay * alpha
+    
     const finalR = Math.round(r * (1 - alpha) + overlayR * alpha);
     const finalG = Math.round(g * (1 - alpha) + overlayG * alpha);
     const finalB = Math.round(b * (1 - alpha) + overlayB * alpha);
-    // --- MIXING LOGIC END ---
     
-    // Apply the calculated mixed color to the card
+    
+    
     const card = document.getElementById(`action-card-${gameId}`);
     if (card) {
-      // Use the mixed color
+      
       card.style.backgroundColor = `rgb(${finalR}, ${finalG}, ${finalB})`;
       
-      // Adjust for contrast by setting text colors appropriately
+      
       const actionInfo = card.querySelector('.action-info');
       if (actionInfo) {
-        // Determine if the background is light or dark to adjust text color
-        // Using standard luminance formula
+        
+        
         const brightness = (finalR * 299 + finalG * 587 + finalB * 114) / 1000;
         
         if (brightness > 128) {
-          // Dark text for light backgrounds
-          actionInfo.style.color = '#1a1a1a'; // Slightly softer black
+          
+          actionInfo.style.color = '#1a1a1a'; 
           actionInfo.style.textShadow = 'none';
         } else {
-          // Light text for dark backgrounds
+          
           actionInfo.style.color = '#ffffff';
-          // Optional: Add slight shadow for better readability on complex backgrounds
+          
           actionInfo.style.textShadow = '0 1px 2px rgba(0,0,0,0.5)';
         }
       }
@@ -219,10 +219,10 @@ function applyAverageColorToAction(gameId, coverPath) {
   
   img.onerror = function() {
     console.warn(`Could not load image: ${coverPath}`);
-    // Fallback style if image fails
+    
     const card = document.getElementById(`action-card-${gameId}`);
     if (card) {
-       // Apply just the overlay color as fallback
+       
        card.style.backgroundColor = 'rgba(15, 15, 15, 0.95)';
     }
   };

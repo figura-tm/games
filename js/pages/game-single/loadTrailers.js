@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       trailerCard.className = 'trailer-card';
 
       const previewImg = document.createElement('img');
-      previewImg.src = `assets/pages/games/${gameId}/previews/${trailer.preview}`;
+      previewImg.src = `assets/pages/games/${gameId}/imgs/previews/${trailer.preview}`;
       previewImg.alt = 'Превью трейлера';
       previewImg.className = 'trailer-preview';
       previewImg.loading = 'lazy';
@@ -33,9 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       playButton.innerHTML = '<i class="fas fa-play"></i>';
 
       const trailerSrc = `assets/pages/games/${gameId}/trailers/${trailer.file}`;
-      const posterSrc = game.poster
-        ? `assets/pages/games/${gameId}/${game.poster}`
-        : `assets/pages/games/${gameId}/previews/${trailer.preview}`;
+      const posterSrc = `assets/pages/games/${gameId}/poster.png`;
       const trailerName = trailer.title || 'Трейлер';
 
       const playHandler = () => {
@@ -45,13 +43,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       previewImg.addEventListener('click', playHandler);
       playButton.addEventListener('click', playHandler);
 
-      // === Добавляем название трейлера ===
+      
       const titleElement = document.createElement('div');
       titleElement.className = 'trailer-title';
       titleElement.textContent = trailer.title || 'Трейлер';
-      // ================================
+      
 
-      // Собираем карточку
+      
       trailerCard.appendChild(previewImg);
       trailerCard.appendChild(playButton);
       trailerCard.appendChild(titleElement);

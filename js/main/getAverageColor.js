@@ -1,4 +1,4 @@
-// js/main/loadVideos.js
+
 import { getDominantColor } from './getDominantColor.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   trailersSection.style.display = 'block';
 
-  // Ждём videoPlayer
+  
   if (!window.videoPlayer) {
     await new Promise((resolve) => {
       const check = setInterval(() => {
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function buildPreviewPath(preview) {
-    return `assets/pages/games/${gameId}/previews/${preview}`;
+    return `assets/pages/games/${gameId}/imgs/previews/${preview}`;
   }
 
   async function createPoster(videoFile, previewFile = null) {
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     video.src = videoSrc;
   }
 
-  // === Загрузка трейлеров ===
+  
   for (const trailer of trailers) {
     const videoSrc = buildVideoPath(trailer.file);
     const previewSrc = trailer.preview ? buildPreviewPath(trailer.preview) : null;

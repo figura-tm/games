@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (!activitiesSection || !activitiesContainer || !updateModal || !updateModalClose || !updateModalContent) return;
 
-  // --- Функция парсинга текста ---
+  
     function parseTextFormatting(text) {
     if (!text) return '';
     
@@ -20,61 +20,60 @@ document.addEventListener('DOMContentLoaded', async () => {
     const placeholders = [];
     let placeholderIndex = 0;
 
-    // 1. Экранирование HTML (безопасность)
+    
     html = html.replace(/&/g, "&amp;")
                .replace(/</g, "&lt;")
                .replace(/>/g, "&gt;")
                .replace(/"/g, "&quot;")
                .replace(/'/g, "&#039;");
 
-    // 2. Сохраняем именованные ссылки ![Текст, URL] в плейсхолдеры
-    // Это защищает их от последующих замен
+    
     html = html.replace(/!\[(.*?),\s*(https?:\/\/[^\s\]]+)\]/g, (match, linkText, url) => {
       const placeholder = `___LINK_PH_${placeholderIndex++}___`;
-      // Создаем тег ссылки сразу
+      
       placeholders.push(`<a href="${url.trim()}" target="_blank" class="update-link">${linkText.trim()}</a>`);
       return placeholder;
     });
 
-    // 3. Автоматические ссылки (http/https)
+    
     html = html.replace(/(https?:\/\/[^\s<"&]+)/gi, (url) => {
       return `<a href="${url}" target="_blank" class="update-link">${url}</a>`;
     });
 
-    // 4. Автоматические ссылки (www.)
+    
     html = html.replace(/(^|\s)(www\.[^\s<"&]+)/gi, (match, prefix, url) => {
       return `${prefix}<a href="http://${url}" target="_blank" class="update-link">${url}</a>`;
     });
 
-    // 5. Восстанавливаем именованные ссылки
-    // Теперь ссылки защищены и не будут затронуты форматированием
+    
+    
     placeholders.forEach((phHtml, index) => {
       html = html.replace(`___LINK_PH_${index}___`, phHtml);
     });
 
-    // 6. Жирный текст: **текст**
-    // Используем (.+?) для нежадного захвата любого символа внутри
+    
+    
     html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-    // 7. Курсив: _текст_ или *текст*
-    // Важно: обрабатываем _ после **, чтобы не ломать ссылки, если они остались
     
-    // Обработка одиночных * для курсива. 
-    // Внимание: это может задеть части ссылок, если они не были защищены. 
-    // Но так как мы уже восстановили ссылки из плейсхолдеров, теги <a> уже есть.
-    // Регекс \*([^*]+)\* может найти что-то внутри тега <a>, если там есть звездочки.
-    // Чтобы избежать этого, можно использовать более сложный парсер, но для простоты:
-    // Мы заменим * только если это не часть тега. 
-    // Простой способ: заменить * на курсив, но исключить случаи, когда перед/после стоит < или >
-    // Или просто применить, надеясь, что в ссылках редко бывают изолированные *текст*
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
-    // 8. Переносы строк
+    
     html = html.replace(/\n/g, '<br>');
 
     return html;
   }
-  // --- Конец функции парсинга ---
+  
 
   try {
     const response = await fetch('json/games.json');
@@ -91,26 +90,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     const updates = game.activities;
 
     updates.reverse().forEach((update, index) => {
-      // Determine cover image
+      
       let coverImage = null;
       if (update.cover) {
-        coverImage = `assets/pages/games/${gameId}/screens/${update.cover}`;
+        coverImage = `assets/pages/games/${gameId}/imgs/${update.cover}`;
       } else {
         const imgBlocks = update.blocks.filter(block => block.type === 'imgs' && block.content && block.content.length > 0);
         if (imgBlocks.length > 0) {
           const randomBlock = imgBlocks[Math.floor(Math.random() * imgBlocks.length)];
           const randomImage = randomBlock.content[Math.floor(Math.random() * randomBlock.content.length)];
-          coverImage = `assets/pages/games/${gameId}/screens/${randomImage}`;
+          coverImage = `assets/pages/games/${gameId}/imgs/screens/${randomImage}`;
         } else {
           coverImage = 'assets/images/default_cover.png';
         }
       }
 
-      // Get preview text
+      
       let previewText = '';
       for (const block of update.blocks) {
         if (block.type === 'text' && block.content) {
-          // Убираем разметку для чистого текста превью
+          
           const cleanText = block.content
             .replace(/!\[.*?\]/g, '') 
             .replace(/(https?:\/\/[^\s]+)/g, '') 
@@ -146,13 +145,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       let coverImage = null;
       if (update.cover) {
-        coverImage = `assets/pages/games/${gameId}/screens/${update.cover}`;
+        coverImage = `assets/pages/games/${gameId}/imgs/${update.cover}`;
       } else {
         const imgBlocks = update.blocks.filter(block => block.type === 'imgs' && block.content && block.content.length > 0);
         if (imgBlocks.length > 0) {
           const randomBlock = imgBlocks[Math.floor(Math.random() * imgBlocks.length)];
           const randomImage = randomBlock.content[Math.floor(Math.random() * randomBlock.content.length)];
-          coverImage = `assets/pages/games/${gameId}/screens/${randomImage}`;
+          coverImage = `assets/pages/games/${gameId}/imgs/screens/${randomImage}`;
         } else {
           coverImage = 'assets/images/default_cover.png';
         }
@@ -208,7 +207,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const nextBtn = galleryContainer.querySelector('.next-gallery');
             const currentItem = slider.querySelector('.current-item img');
 
-            const images = block.content.map(img => `assets/pages/games/${gameId}/screens/${img}`);
+            const images = block.content.map(img => `assets/pages/games/${gameId}/imgs/screens/${img}`);
             let currentIndex = 0;
 
             const updateGallery = () => {
@@ -283,7 +282,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     });
 
-    // Локальные функции блокировки прокрутки
+    
     let _up_lockY = 0;
     function lockBodyScroll() {
       _up_lockY = window.scrollY || window.pageYOffset;

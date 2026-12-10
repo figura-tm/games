@@ -1,5 +1,15 @@
+body {
+  --game-poster-average-color: 38, 85, 182;
+}
+
+@media (max-width: 768px) {
+  body {
+    background: radial-gradient(circle at top, rgba(var(--game-poster-average-color), 0.3), transparent 30%), var(--bg-color);
+  }
+}
+
 .games-section {
-  background-color: var(--bg-color);
+  background-color: transparent;
   position: relative;
   overflow: hidden;
   margin-top: 80px;
@@ -22,24 +32,6 @@
 .game-container {
   position: relative;
   width: 100%;
-}
-
-.background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  z-index: 1;
-  transition: opacity 1s ease;
-}
-
-.background video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .right-part {
@@ -177,12 +169,16 @@
   overflow: hidden;
   flex-shrink: 0;
   box-shadow: 0 0 100px rgba(0, 0, 0, 0.45);
-  background: #000;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .poster {
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
   background-size: cover;
   background-position: center;
   object-fit: cover;
