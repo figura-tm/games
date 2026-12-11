@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/components/preloader.css">
   <link rel="stylesheet" href="css/pages/game-single.css">
+  <link rel="stylesheet" href="css/components/news-card.css">
   <link rel="stylesheet" href="css/components/video-player.css">
+  <link rel="stylesheet" href="css/components/news-post.css">
   <link rel="stylesheet" href="css/components/screenshots.css">
   <link rel="stylesheet" href="css/components/featuredTrailer.css">
 </head>
@@ -76,13 +78,15 @@
       <div id="featuredTrailersContainer"></div>
     </section>
 
-    <section class="activities-section full-width" id="activities-section" style="display: none;">
-      <h3 class="section-title">Активности</h3>
-      <div class="activities-container" id="activities-container"></div>
+    <section class="game-news-section" id="game-news-section" hidden>
+      <h3 class="section-title">Новости</h3>
+      <div class="news-list-container">
+        <div class="news-grid" id="game-news-container"></div>
+      </div>
     </section>
 
-    <div class="modal no-select" id="update-modal">
-      <span class="modal-close" id="update-modal-close">&times;</span>
+    <div class="modal no-select" id="update-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="update-modal-title">
+      <button class="modal-close" id="update-modal-close" type="button" aria-label="Закрыть">&times;</button>
       <div class="modal-content-container" id="update-modal-content"></div>
     </div>
 
@@ -127,6 +131,6 @@
   <script src="js/main/loadVideos.js" defer></script>
   <script src="js/main/video-player.js" defer></script>
   <script src="js/pages/game-single/loadMusic.js" defer></script>
-  <script src="js/pages/game-single/loadUpdates.js" defer></script>
+  <script type="module" src="js/pages/game-single/loadUpdates.js"></script>
 </body>
 </html>
