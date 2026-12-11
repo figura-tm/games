@@ -1,6 +1,6 @@
-import { formatNewsDate } from './news-data.js';
+import { formatNewsCardDate } from './news-data.js';
 
-export function renderNewsPost(article, container) {
+export function renderNewsPost(article, container, { showSource = true } = {}) {
   container.querySelectorAll('video').forEach(video => video.pause());
   container.replaceChildren();
 
@@ -19,13 +19,17 @@ export function renderNewsPost(article, container) {
   title.className = 'update-modal-title';
   title.id = 'update-modal-title';
   title.textContent = article.title;
-  const source = document.createElement('div');
-  source.className = 'update-modal-source';
-  source.textContent = article.source || article.gameName || '';
+  overlay.appendChild(title);
+  if (showSource) {
+    const source = document.createElement('div');
+    source.className = 'update-modal-source';
+    source.textContent = article.source || article.gameName || '';
+    overlay.appendChild(source);
+  }
   const date = document.createElement('div');
   date.className = 'update-modal-date';
-  date.textContent = formatNewsDate(article);
-  overlay.append(title, source, date);
+  date.textContent = formatNewsCardDate(article);
+  overlay.appendChild(date);
   cover.appendChild(overlay);
   container.appendChild(cover);
 

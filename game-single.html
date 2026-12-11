@@ -78,8 +78,13 @@
       <div id="featuredTrailersContainer"></div>
     </section>
 
-    <section class="game-news-section" id="game-news-section" hidden>
-      <h3 class="section-title">Новости</h3>
+    <section class="game-news-section is-collapsed" id="game-news-section" hidden>
+      <h3 class="section-title">
+        <button class="game-news-toggle" id="game-news-toggle" type="button" aria-expanded="false" aria-controls="game-news-container">
+          <span>Активности</span>
+          <i class="fa-solid fa-caret-down games-arrow" aria-hidden="true"></i>
+        </button>
+      </h3>
       <div class="news-list-container">
         <div class="news-grid" id="game-news-container"></div>
       </div>

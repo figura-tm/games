@@ -266,11 +266,44 @@ body {
 .game-news-section {
   margin: 60px 0;
   padding: 45px 0;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-color);
 }
 
 .game-news-section .section-title {
   margin-bottom: 40px;
+}
+
+#game-news-section .action-actions {
+  display: none;
+}
+
+.game-news-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: default;
+}
+
+.game-news-toggle:disabled {
+  opacity: 1;
+}
+
+.game-news-toggle .games-arrow {
+  display: none;
+  font-size: 0.65em;
+  transition: transform 0.3s ease;
+}
+
+.game-news-toggle[aria-expanded="true"] .games-arrow {
+  transform: rotate(180deg);
 }
 
 #update-modal {
@@ -286,7 +319,7 @@ body {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  padding: 60px 20px 20px;
+  padding: 20px;
   gap: 20px;
   transition: opacity 0.3s ease;
 }
@@ -322,7 +355,7 @@ body {
 
 .modal-content-container {
   max-width: 800px;
-  max-height: 70vh;
+  max-height: 62vh;
   width: 100%;
   background: #050505;
   border-radius: 12px;
@@ -1142,12 +1175,47 @@ body {
     margin-bottom: 20px;
   }
 
+  .game-news-section {
+    margin: 24px 0 20px;
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+
+  .game-news-toggle .games-arrow {
+    display: inline-block;
+  }
+
+  .game-news-toggle {
+    cursor: pointer;
+  }
+
+  .game-news-section:not(.has-multiple-news) .game-news-toggle {
+    cursor: default;
+  }
+
+  .game-news-section:not(.has-multiple-news) .game-news-toggle .games-arrow {
+    display: none;
+  }
+
+  .game-news-section .news-grid {
+    transition: max-height 0.45s ease;
+  }
+
+  .game-news-section.is-collapsed .news-grid {
+    position: relative;
+    max-height: 250px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+  }
+
   #update-modal {
     text-indent: 0;
     font-size: 0.9rem;
     line-height: 1.5;
     padding: 0;
   }
+
   .modal-content-container {
     border-radius: 0;
     border: none;

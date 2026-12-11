@@ -210,10 +210,10 @@
   #update-modal {
     height: 100vh;
     height: 100dvh;
-    align-items: stretch;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
     gap: 0;
-    padding: calc(48px + env(safe-area-inset-top, 0px)) 0 0;
+    padding: 48px 0;
   }
 
   #update-modal .modal-close {
@@ -229,12 +229,14 @@
   #update-modal .modal-content-container {
     width: 100%;
     max-width: none;
-    height: calc(100vh - 48px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-    height: calc(100dvh - 48px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-    max-height: none;
+    height: 72vh;
+    height: 72dvh;
+    max-height: 72vh;
+    max-height: 72dvh;
     min-height: 0;
     border: 0;
     border-top: 1px solid var(--btn-border);
+    border-bottom: 1px solid var(--btn-border);
     border-radius: 0;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     overscroll-behavior: contain;
@@ -242,7 +244,7 @@
   }
 
   #update-modal .update-modal-cover {
-    height: clamp(150px, 42vw, 200px);
+    height: clamp(190px, 58vw, 260px);
     margin-bottom: 16px;
     border-radius: 0;
   }
